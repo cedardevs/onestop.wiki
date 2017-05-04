@@ -12,9 +12,11 @@ from the University of Colorado (more legal info below).
 ## Welcome
 Welcome to the OneStop wiki pages! If you have any questions, please open [an issue](https://github.com/cires-ncei/onestop/issues) via Github Issues.
 
-### Starting Pages
-* [[Deployment Overview - API|Deployment-Overview]]
+Start with the following pages:
+* [[Deployment Overview - API|API-Deployment-Overview]]
+* [[Deployment Overview - Client|Client-Deployment-Overview]]
 * [[Application Configuration|Application-Configuration-101]]
+* [[Loading Metadata|Data-Load-Process]]
 
 
 ## Legal
