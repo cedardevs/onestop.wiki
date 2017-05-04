@@ -10,7 +10,12 @@ data holdings. It is being developed on a grant by a team of researchers
 from the University of Colorado (more legal info below).
 
 ## Welcome
-Welcome to the OneStop wiki pages! If you have any questions, please open [an issue][github issues] via Github Issues.
+Welcome to the OneStop wiki pages! If you have any questions, please open [an issue](https://github.com/cires-ncei/onestop/issues) via Github Issues.
+
+### Starting Pages
+* [[Deployment Overview - API|Deployment-Overview]]
+* [[Application Configuration|Application-Configuration-101]]
+
 
 ## Legal
 
