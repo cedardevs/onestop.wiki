@@ -11,8 +11,7 @@ We encourage you to read this project’s contributing policy (you are here), it
 
 ### Submitting an issue
 
-To help us get a better understanding of the issue you’re submitting, follow our
-ISSUE TEMPLATE and the guidelines it describes.
+To help us get a better understanding of the issue you’re submitting, follow our [[issue template|External-Request-Templates#issues]] and the guidelines it describes.
 
 ### Submitting a pull request
 
@@ -22,20 +21,18 @@ Here are a few guidelines to follow when submitting a pull request:
 1. Fork this repo into your Github account (or just clone it if you’re a OneStop team member). Read more about [forking a repo on Github][github fork]
 
 1. Create a branch from `develop` that lightly defines what you’re working on (for example, add-styles).
-1. Once you’re ready to submit a pull request, fill out the PULL REQUEST template provided
-1. Submit your pull request against the `develop` branch
+1. Once you’re ready to submit a pull request, fill out the [[pull request template|External-Request-Templates#pull-requests]] provided.
+1. Submit your pull request against the `develop` branch.
 
 Have questions or need help with setup? Open [an issue][github issues] via Github Issues
 
 ### Running locally
 
-See [README][readme]
+See the [[API|API-Deployment-Overview]] and [[Client|Client-Deployment-Overview]] deployment overview pages.
 
 ## Coding guidelines
 
-The purpose of our coding styleguides are to create consistent coding practices
-for OneStop. The styleguide should be treated as a guide — rules can be modified
-according to project needs.
+The purpose of our coding styleguides are to create consistent coding practices for OneStop. The styleguide should be treated as a guide — rules can be modified according to project needs.
 
 ### Code coverage
 
@@ -48,9 +45,9 @@ For JavaScript contributions, we will review the code coverage percentage and ch
 
 High code coverage numbers are generally good, and we would prefer that our coverage increases over time. We will not categorically reject contributions that reduce code coverage, but we may ask contributors to refactor their code, add new unit tests, or modify existing tests to avoid significant reductions in coverage.
 
-## Our use of branches
+## Our Use of Branches
 
-See [[our branching model guidelines|Internal-Branching-Model]] for more information on our internal git/GitHub release workflow.
+See [[our branching model guidelines|Internal-Development-Practices#git-workflow]] for more information on our internal git/GitHub release workflow.
 
 
 [license]: https://github.com/cires-ncei/onestop/wiki#legal
