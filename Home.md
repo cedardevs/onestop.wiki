@@ -13,6 +13,7 @@ from the University of Colorado (more legal info below).
 Welcome to the OneStop wiki pages! If you have any questions, please open [an issue](https://github.com/cires-ncei/onestop/issues) via Github Issues.
 
 Start with the following pages:
+* [[System Overview|System-Overview]]
 * [[Deployment Overview - API|API-Deployment-Overview]]
 * [[Deployment Overview - Client|Client-Deployment-Overview]]
 * [[Application Configuration|Application-Configuration-101]]
