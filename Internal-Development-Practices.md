@@ -1,9 +1,18 @@
-*THIS PAGE IS UNDER CONSTRUCTION*
+This is the internal (OneStop team members) process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
+===
 
-This is our official internal (OneStop team members) process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
 
+## Sprints
+The work-in-progress is always depicted via the issues and pull requests found on our [current sprint board](https://github.com/cires-ncei/onestop/projects/1). 
 
-## 
+Issues in the TODO column are in priority order and worked on from the top down. In order to track the work done, all commits must be linked to their corresponding issues in one of two ways:
+  * Referencing the issue number (n) in your commit message with `#n`
+  * With a comment on the commit message (through GitHub) with the issue number appended
+
+Completed work is moved into the Ready For Review column, where another team member will review the associated commits and, if found acceptable, move the issue to Done and close it. All team members should participate in reviewing work and strive to keep the number of issues in the Ready For Review column below 10. 
+
+Work represented in the Done column is discussed in sprint reviews and the column is emptied at the start of the next sprint.
+
 
 
 ## Versioning
@@ -33,17 +42,15 @@ When it's time for the creation of a new release, the code is merged onto both `
       ```
 
   1. Update the following version locations:
-    1. Client: version updated in `package.json` file
-    1. Base project: version updated in the top-level `build.gradle` file
+     * Client: version updated in `package.json` file
+     * Base project: version updated in the top-level `build.gradle` file
+
   1. Open a [pull request] from your `release/` branch to merge into `master`.
      List the key changes for a release in the pull request description. (The
      diff will show you exactly what has changed since the previous release.)
 
   1. Tag the release on the `master` branch **or** create the tag when you
      draft the release notes.
-
-  1. Merge the release commits back into `develop` from `master` with a [pull
-     request].
 
   1. Write the release notes on GitHub: 
      * [Draft the release][draft release] from the corresponding tag on the
@@ -54,6 +61,9 @@ When it's time for the creation of a new release, the code is merged onto both `
      * Publish the [release](https://github.com/cires-ncei/onestop/releases)
        on GitHub.
 
+  1. If this is a major release, leave the new release branch in existence. Otherwise, merge the new release 
+     branch into the existing major release branch and delete the new release branch.
+     * E.g., *release/3.0.0* stays as `release/3.x` whereas *release/3.1.2* is merged into `release/3.x` then deleted.
 
 ### Active Development
 Development on future releases exists on the `develop` branch until it is ready for release. 
