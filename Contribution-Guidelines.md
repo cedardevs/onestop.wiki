@@ -51,7 +51,7 @@ High code coverage numbers are generally good, and we would prefer that our cove
 
 ## Our use of branches
 
-See [[our branching model guidelines|Internal-Branching-Model]] for more information on our git/GitHub release workflow.
+See [[our branching model guidelines|Internal-Branching-Model]] for more information on our internal git/GitHub release workflow.
 
 
 [readme]: https://github.com/cires-ncei/onestop/readme.md
