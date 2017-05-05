@@ -55,9 +55,7 @@ When it's time for the creation of a new release, the code is merged onto both `
   1. Write the release notes on GitHub: 
      * [Draft the release][draft release] from the corresponding tag on the
        `master` branch.
-
      * Have at least one team member review the release notes.
-
      * Publish the [release](https://github.com/cires-ncei/onestop/releases)
        on GitHub.
 
