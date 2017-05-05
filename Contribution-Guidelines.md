@@ -4,8 +4,7 @@ We’re so glad you’re thinking about contributing to the OneStop project! If 
 
 One of our goals is to ensure a welcoming environment for all contributors to our projects.
 
-We encourage you to read this project’s contributing policy (you are here), its
-[LICENSE][license] and [README][readme].
+We encourage you to read this project’s contributing policy (you are here), its [LICENSE][license] and [README][readme].
 
 
 ## Guidelines
@@ -54,7 +53,8 @@ High code coverage numbers are generally good, and we would prefer that our cove
 See [[our branching model guidelines|Internal-Branching-Model]] for more information on our internal git/GitHub release workflow.
 
 
-[readme]: https://github.com/cires-ncei/onestop/readme.md
+[license]: https://github.com/cires-ncei/onestop/wiki#legal
+[readme]: https://github.com/cires-ncei/onestop/blob/master/readme.md
 [github fork]: https://help.github.com/articles/fork-a-repo/
 [github issues]: https://github.com/cires-ncei/onestop/issues
 [code coverage]: https://en.wikipedia.org/wiki/Code_coverage
