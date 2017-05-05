@@ -51,7 +51,7 @@ High code coverage numbers are generally good, and we would prefer that our cove
 
 ## Our use of branches
 
-See the [release documentation][release info] for more information on our git/GitHub release workflow.
+See [[our branching model guidelines|Internal-Branching-Model]] for more information on our git/GitHub release workflow.
 
 
 [readme]: https://github.com/cires-ncei/onestop/readme.md
@@ -59,4 +59,3 @@ See the [release documentation][release info] for more information on our git/Gi
 [github issues]: https://github.com/cires-ncei/onestop/issues
 [code coverage]: https://en.wikipedia.org/wiki/Code_coverage
 [code climate]: https://codeclimate.com/
-[release info]: readme.md#release-process
