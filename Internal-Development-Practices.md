@@ -1,9 +1,10 @@
-### This is the internal (OneStop team members) process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
+This document outlines our Agile practices and how we utilize GitHub for managing & tracking our work. This is the **internal (OneStop team members)** process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
 
 ## Table of Contents
 * [[Sprints|Internal-Development-Practices#sprints]]
 * [[Sprint Planning|Internal-Development-Practices#sprint-planning]]
-* [[Epics and User Stories|Internal-Development-Practices#epics-and-user-stories]]
+* [[Backlog Refining|Internal-Development-Practices#backlog-refining]]
+* [[Epics, User Stories, and Bugs|Internal-Development-Practices#epics-user-stories-and-bugs]]
 * [[Versioning|Internal-Development-Practices#versioning]]
 * [[Git Workflow|Internal-Development-Practices#git-workflow]]
 * [[Teammate of the Month|Internal-Development-Practices#teammate-of-the-month]]
@@ -26,10 +27,10 @@ Work represented in the Done column is discussed in sprint reviews and the colum
 Helpful links:
 * [Current Sprint board][sprint board]
 * [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
-* [Issues that are not associated with a board and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug)
+* [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
 * [Epics board][epics board]
 
-Prior to beginning a sprint, the team holds a sprint planning meeting with the following steps to ensure we are working on the highest-priority issues: 
+Prior to beginning a sprint, the team holds a sprint planning meeting with the following steps to ensure we are working on the highest-priority issues. Except for absolutely critical, world-ending issues that may pop up during the course of our sprint, we agree as a team to stay focused on the work we define for ourselves at sprint planning.
 
 #### #1: Cleanup Sprint Board
 In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we either verify stories in Ready For Review have been reviewed (then close them & remove from the board) or assign people to review them.
@@ -38,12 +39,31 @@ In the first step of the meeting we make sure all stories in the Done column of 
 So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues (or if they are no longer relevant). In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
 
 #### #3: Check Open Non-Bug/Non-Epic-Specific Issues
-In the event any smaller tasks have come in to our backlog that are neither bugs nor associated with an in-progress epic, we will review them during sprint planning. As is the case with bugs, anything deemed critical should be pulled into the upcoming sprint by adding it to 
+In the event any smaller tasks have come in to our backlog that are neither bugs nor associated with an epic, we will review them during sprint planning. As is the case with bugs, anything deemed critical should be pulled into the upcoming sprint by adding it to the current sprint project. A link has been provided above with the correct filters pre-applied.
+
+#### #4: Review Pending Stories For Current Epics
+Looking at the epics board, we will pull in defined work from the two open epics to the current sprint that the team agrees we have the bandwidth to support. This is NOT where we define specific tasks to be worked for an epic; that is done during [[backlog refining|Internal-Development-Practices#backlog-refining]]. Work pulled into the upcoming sprint should already be clearly defined and ready to be worked on.
+
+#### #5: Add & Prioritize Cards From Triage to Current Sprint TODO
+Returning to the OneStop Current Sprint board, we now add cards from `+ Add cards (# new)` at the top right of the project. The ones we've added from steps 2 through 4 will be waiting under Triage. These cards should be placed in priority order (top down) in the TODO column.
+
 
 
 
 ## Backlog Refining
-What we do at this meeting is....
+Helpful links:
+* [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
+* [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
+* [Epics board][epics board]
+
+Halfway through our sprints, the team holds a backlog refining meeting to flesh out user stories, brainstorm some of the work we expect to be a part of our epics-in-progress, and quickly review any open bugs/non-epic-specific issues. These steps are here to help us ensure we have enough clearly defined work before starting the next sprint.
+
+#### #1: Check Open Bugs
+This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Ideally this will rarely ever occur! Likewise, we can double check open bugs have not already been resolved or become inapplicable.
+
+#### #2: Check Open Non-Bug/Non-Epic-Specific Issues
+As is covered in [[sprint planning|Internal-Development-Practices#3-check-open-non-bugnon-epic-specific-issues]], 
+
 #1: Add some details to epics in progress, whether this is half-baked notes or fleshing out an actual issue
 #2: Reviewing issues that were created when known to be related to lower priority epics -- said epics may be next in line to be worked on
 #3: Going over any bugs or "unlinked" issues to see if anything is actually complete or absolutely critical
