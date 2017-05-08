@@ -1,9 +1,16 @@
-This is the internal (OneStop team members) process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
-===
+### This is the internal (OneStop team members) process for development. External contributors should read our [[contribution guidelines|Contribution-Guidelines]].
+
+## Table of Contents
+* [[Sprints|Internal-Development-Practices#sprints]]
+* [[Sprint Planning|Internal-Development-Practices#sprint-planning]]
+* [[Epics and User Stories|Internal-Development-Practices#epics-and-user-stories]]
+* [[Versioning|Internal-Development-Practices#versioning]]
+* [[Git Workflow|Internal-Development-Practices#git-workflow]]
+* [[Teammate of the Month|Internal-Development-Practices#teammate-of-the-month]]
 
 
 ## Sprints
-The work-in-progress is always depicted via the issues and pull requests found on our [current sprint board](https://github.com/cires-ncei/onestop/projects/1). 
+The work-in-progress is always depicted via the issues and pull requests found on our [current sprint board][sprint board]. 
 
 Issues in the TODO column are in priority order and worked on from the top down. In order to track the work done, all commits must be linked to their corresponding issues in one of two ways:
   * Referencing the issue number (n) in your commit message with `#n`
@@ -14,7 +21,36 @@ Completed work is moved into the Ready For Review column, where another team mem
 Work represented in the Done column is discussed in sprint reviews and the column is emptied at the start of the next sprint.
 
 
-## Epics and User Stories
+
+## Sprint Planning
+Helpful links:
+* [Current Sprint board][sprint board]
+* [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
+* [Issues that are not associated with a board and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug)
+* [Epics board][epics board]
+
+Prior to beginning a sprint, the team holds a sprint planning meeting with the following steps to ensure we are working on the highest-priority issues: 
+
+#### #1: Cleanup Sprint Board
+In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we either verify stories in Ready For Review have been reviewed (then close them & remove from the board) or assign people to review them.
+
+#### #2: Check Open Bugs
+So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues (or if they are no longer relevant). In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
+
+#### #3: Check Open Non-Bug/Non-Epic-Specific Issues
+In the event any smaller tasks have come in to our backlog that are neither bugs nor associated with an in-progress epic, we will review them during sprint planning. As is the case with bugs, anything deemed critical should be pulled into the upcoming sprint by adding it to 
+
+
+
+## Backlog Refining
+What we do at this meeting is....
+#1: Add some details to epics in progress, whether this is half-baked notes or fleshing out an actual issue
+#2: Reviewing issues that were created when known to be related to lower priority epics -- said epics may be next in line to be worked on
+#3: Going over any bugs or "unlinked" issues to see if anything is actually complete or absolutely critical
+
+
+## Epics, User Stories, and Bugs
+
 
 
 
@@ -95,6 +131,10 @@ We introduce new features and major changes with the following steps:
 
 
 
+## Teammate of the Month
+
+
+
 [draft release]: https://github.com/cires-ncei/onestop/releases/new
 [git tag]: https://git-scm.com/book/en/v2/Git-Basics-Tagging
 [new release]: https://github.com/cires-ncei/onestop/releases/new
@@ -103,3 +143,5 @@ We introduce new features and major changes with the following steps:
 [semver]: http://semver.org/
 [jfrog]: https://oss.jfrog.org/artifactory/webapp/#/home
 [github issues]: https://github.com/cires-ncei/onestop/issues/new
+[sprint board]: https://github.com/cires-ncei/onestop/projects/1
+[epics board]: https://github.com/cires-ncei/onestop/projects/4
