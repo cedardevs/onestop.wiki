@@ -54,19 +54,21 @@ Returning to the OneStop Current Sprint board, we now add cards from `+ Add card
 Helpful links:
 * [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
 * [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
+* [Future feature issues](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20label%3Afuture-feature%20)
 * [Epics board][epics board]
 
 Halfway through our sprints, the team holds a backlog refining meeting to flesh out user stories, brainstorm some of the work we expect to be a part of our epics-in-progress, and quickly review any open bugs/non-epic-specific issues. These steps are here to help us ensure we have enough clearly defined work before starting the next sprint.
 
 #### #1: Check Open Bugs
-This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Ideally this will rarely ever occur! Likewise, we can double check open bugs have not already been resolved or become inapplicable.
+This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Ideally this will rarely ever occur. Likewise, we can double check open bugs have not already been resolved or become inapplicable.
 
 #### #2: Check Open Non-Bug/Non-Epic-Specific Issues
-As is covered in [[sprint planning|Internal-Development-Practices#3-check-open-non-bugnon-epic-specific-issues]], 
+As is covered in [[sprint planning|Internal-Development-Practices#3-check-open-non-bugnon-epic-specific-issues]], this is another chance to see if any critical work has come up that we need to prioritize over the planned sprint tasks.
 
-#1: Add some details to epics in progress, whether this is half-baked notes or fleshing out an actual issue
-#2: Reviewing issues that were created when known to be related to lower priority epics -- said epics may be next in line to be worked on
-#3: Going over any bugs or "unlinked" issues to see if anything is actually complete or absolutely critical
+#### #3: Check Future Feature Issues
+...Just in case someone got overzealous at some point and opened an issue related to a backlogged epic. Said epic might be next up! 
+
+
 
 
 ## Epics, User Stories, and Bugs
@@ -152,7 +154,7 @@ We introduce new features and major changes with the following steps:
 
 
 ## Teammate of the Month
-
+![Skeletor](http://i.imgur.com/gK3odqF.jpg)
 
 
 [draft release]: https://github.com/cires-ncei/onestop/releases/new
