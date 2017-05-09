@@ -36,7 +36,7 @@ Prior to beginning a sprint, the team holds a sprint planning meeting with the f
 In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we either verify stories in Ready For Review have been reviewed (then close them & remove from the board) or assign people to review them.
 
 #### #2: Check Open Bugs
-So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues (or if they are no longer relevant). In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
+So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues or if they are no longer relevant. In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
 
 #### #3: Check Open Non-Bug/Non-Epic-Specific Issues
 In the event any smaller tasks have come in to our backlog that are neither bugs nor associated with an epic, we will review them during sprint planning. As is the case with bugs, anything deemed critical should be pulled into the upcoming sprint by adding it to the current sprint project. A link has been provided above with the correct filters pre-applied.
@@ -60,19 +60,27 @@ Helpful links:
 Halfway through our sprints, the team holds a backlog refining meeting to flesh out user stories, brainstorm some of the work we expect to be a part of our epics-in-progress, and quickly review any open bugs/non-epic-specific issues. These steps are here to help us ensure we have enough clearly defined work before starting the next sprint.
 
 #### #1: Check Open Bugs
-This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Ideally this will rarely ever occur. Likewise, we can double check open bugs have not already been resolved or become inapplicable.
+This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Likewise, we can double check open bugs have not already been resolved or become inapplicable.
 
 #### #2: Check Open Non-Bug/Non-Epic-Specific Issues
 As is covered in [[sprint planning|Internal-Development-Practices#3-check-open-non-bugnon-epic-specific-issues]], this is another chance to see if any critical work has come up that we need to prioritize over the planned sprint tasks.
 
 #### #3: Check Future Feature Issues
-...Just in case someone got overzealous at some point and opened an issue related to a backlogged epic. Said epic might be next up! 
+...Just in case someone got overzealous at some point and opened an issue related to a backlogged epic. Said epic might be next up!
 
+#### #4: Review Epic Board
+This is our time to add some details to epics in progress as a team, whether this is half-baked notes or fleshing out an actual issue to be pulled into the next sprint at our sprint planning meeting.
 
 
 
 ## Epics, User Stories, and Bugs
+The OneStop team uses two GitHub boards to keep track of work -- [current sprint][sprint board] and [epics][epics board]. User stories and bugs are tracked as issues, and epics consist of multiple issues that together comprise a new feature or large chunk of work.
 
+The team works together to loosely define and prioritize epics on the board. We aim to work on no more than two epics at a time, which have their own columns on the epics board with associated work represented as either issues or notes (to be defined into clear work eventually). If any issues are created that are associated with an epic that is low priority at the time, it should be tagged with the `future-feature` label.
+
+In the event a bug is spotted, we use the `bug` label to identify the issue as such.
+
+Sometimes there may be work that is not a bug or related to any epics -- these issues are reviewed and pulled into sprints where appropriate and do not need any special labels.
 
 
 
