@@ -26,14 +26,14 @@ Work represented in the Done column is discussed in sprint reviews and the colum
 ## Sprint Planning
 Helpful links:
 * [Current Sprint board][sprint board]
-* [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
+* [Open bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Abug%20no%3Aproject)
 * [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
 * [Epics board][epics board]
 
 Prior to beginning a sprint, the team holds a sprint planning meeting with the following steps to ensure we are working on the highest-priority issues. Except for absolutely critical, world-ending issues that may pop up during the course of our sprint, we agree as a team to stay focused on the work we define for ourselves at sprint planning.
 
 #### #1: Cleanup Sprint Board
-In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we either verify stories in Ready For Review have been reviewed (then close them & remove from the board) or assign people to review them.
+In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we verify stories in Ready For Review have been reviewed (then close them & remove from the board) or still need to be reviewed.
 
 #### #2: Check Open Bugs
 So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues or if they are no longer relevant. In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
@@ -52,7 +52,7 @@ Returning to the OneStop Current Sprint board, we now add cards from `+ Add card
 
 ## Backlog Refining
 Helpful links:
-* [Open bugs](https://github.com/cires-ncei/onestop/labels/bug)
+* [Open bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Abug%20no%3Aproject)
 * [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
 * [Future feature issues](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20label%3Afuture-feature%20)
 * [Epics board][epics board]
