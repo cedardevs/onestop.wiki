@@ -22,7 +22,7 @@ Start with the following pages:
 
 ## Legal
 
-This software was developed by Team Foam-Cat, 
+This software was developed 
 under the OneStop project: 1553647, 
 NOAA award number NA12OAR4320127 to CIRES.
 This code is licensed under GPL version 2. 
