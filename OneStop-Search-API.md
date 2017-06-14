@@ -2,7 +2,7 @@ The OneStop API provides a RESTful Search endpoint for search and discovery of d
 
 Querying for records containing the word 'temperature:
 
-``` JSON
+``` json
  {
       "queries":[
              {
@@ -15,6 +15,7 @@ Querying for records containing the word 'temperature:
 
 All collection queries will have the option to return relevant facets as well. Facets assist by providing relevant categories and values for further filtering your search. To enable facets, add "facets: true" at the top-level of your query object:
 
+``` json
  {
       "queries":[
              {
@@ -24,10 +25,12 @@ All collection queries will have the option to return relevant facets as well. F
    ],
       "facets":true    
 }
+```
 
 To search on a returned facet, either alone or in combination with other criteria:
 
- {
+``` json 
+{
       "filters":[
              {
          "type":"facet",
@@ -38,9 +41,11 @@ To search on a returned facet, either alone or in combination with other criteri
       }       
    ]    
 }
+```
 
 A query searching for multiple terms can be submitted:
 
+``` json
  {
       "queries":[
              {
@@ -53,8 +58,11 @@ A query searching for multiple terms can be submitted:
       }       
    ]    
 }
+```
 
 Date ranges may be specified alone or in conjunction with other search criteria. Date formats follow the ISO 8601 format as listed in the example below. A valid date query may contain only the "before" or "after" value, or both:
+
+``` json
  {
       "filters":[
              {
@@ -64,6 +72,7 @@ Date ranges may be specified alone or in conjunction with other search criteria.
       }       
    ]    
 }
+```
 
 
 
