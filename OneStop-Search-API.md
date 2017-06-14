@@ -2,6 +2,7 @@ The OneStop API provides a RESTful Search endpoint for search and discovery of d
 
 Querying for records containing the word 'temperature:
 
+```
  {
       "queries":[
              {
@@ -10,6 +11,7 @@ Querying for records containing the word 'temperature:
       }       
    ]    
 }
+```
 
 All collection queries will have the option to return relevant facets as well. Facets assist by providing relevant categories and values for further filtering your search. To enable facets, add "facets: true" at the top-level of your query object:
 
