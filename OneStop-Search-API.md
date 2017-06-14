@@ -74,8 +74,12 @@ Date ranges may be specified alone or in conjunction with other search criteria.
 }
 ```
 
+The OneStop API supports geospatial queries using both point and bounding box queries. Valid Longitude values
+(X-coordinates) are between -180 and +180, valid Latitude values (Y-values) are between -90 and +90 degrees:
 
+Point Query
 
+``` json
  {
       "filters":[
              {
@@ -90,7 +94,11 @@ Date ranges may be specified alone or in conjunction with other search criteria.
          }
       }       
    ]    
-},
+}
+```
+
+Bounding box query
+``` json
  {
       "filters":[
              {
@@ -125,82 +133,12 @@ Date ranges may be specified alone or in conjunction with other search criteria.
          }          
       }       
    ]    
-},
- {
-      "filters":[
-             {
-         "type":"facet",
-         "name":"gcmdLocations",
-         "values":[
-            "Continent > North America"
-         ]
-      },
-             {
-         "type":"datetime",
-         "before":"2016-06-15T20:20:58Z",
-         "after":"2015-09-22T10:30:06.000Z"
-      },
-             {
-         "type":"geometry",
-         "relation":"contains",
-         "geometry":{
-            "type":"Point",
-            "coordinates":[
-               22.123,
-               -45.245
-            ]
-         }
-      },
-             {
-         "type":"geometry",
-         "relation":"intersects",
-         "geometry":          {
-            "type":"Polygon",
-            "coordinates":[
-               [
-                  [
-                     -5.99,
-                     45.99
-                  ],
-                  [
-                     -5.99,
-                     36.49
-                  ],
-                  [
-                     36.49,
-                     30.01
-                  ],
-                  [
-                     36.49,
-                     45.99
-                  ],
-                  [
-                     -5.99,
-                     45.99
-                  ]
-               ]
-            ]
-         }          
-      }       
-   ]    
-},
- {
-      "sort":"title",
-    
-},
- {
-      "page":{
-      "max":10,
-      "offset":10
-   }    
-},
- {
-      "sort":"title",
-      "page":{
-      "max":25,
-      "offset":10
-   }    
-},
+}
+```
+
+An example of combining multiple search criteria:
+
+``` json
  {
       "queries":[
              {
@@ -238,7 +176,12 @@ Date ranges may be specified alone or in conjunction with other search criteria.
       "max":100,
       "offset":0
    }    
-},
+}
+```
+
+It may be desirable to exclude some results which geospatially cover the whole earth. To do this, use the following filter criteria:
+
+``` json
  {
       "filters":[
              {
@@ -247,3 +190,4 @@ Date ranges may be specified alone or in conjunction with other search criteria.
       }       
    ]    
 }
+```
