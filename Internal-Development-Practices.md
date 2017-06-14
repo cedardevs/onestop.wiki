@@ -161,9 +161,6 @@ We introduce new features and major changes with the following steps:
 
 
 
-## Teammate of the Month
-![Skeletor](http://i.imgur.com/gK3odqF.jpg)
-
 
 [draft release]: https://github.com/cires-ncei/onestop/releases/new
 [git tag]: https://git-scm.com/book/en/v2/Git-Basics-Tagging
