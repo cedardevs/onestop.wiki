@@ -13,6 +13,7 @@ Querying for records containing the word 'temperature:
 }
 ```
 
+
 All collection queries will have the option to return relevant facets as well. Facets assist by providing relevant categories and values for further filtering your search. To enable facets, add "facets: true" at the top-level of your query object:
 
 ``` json
@@ -26,6 +27,7 @@ All collection queries will have the option to return relevant facets as well. F
       "facets":true    
 }
 ```
+
 
 To search on a returned facet, either alone or in combination with other criteria:
 
@@ -42,6 +44,7 @@ To search on a returned facet, either alone or in combination with other criteri
    ]    
 }
 ```
+
 
 A query searching for multiple terms can be submitted:
 
@@ -60,6 +63,7 @@ A query searching for multiple terms can be submitted:
 }
 ```
 
+
 Date ranges may be specified alone or in conjunction with other search criteria. Date formats follow the ISO 8601 format as listed in the example below. A valid date query may contain only the "before" or "after" value, or both:
 
 ``` json
@@ -73,6 +77,7 @@ Date ranges may be specified alone or in conjunction with other search criteria.
    ]    
 }
 ```
+
 
 The OneStop API supports geospatial queries using both point and bounding box queries. Valid Longitude values
 (X-coordinates) are between -180 and +180, valid Latitude values (Y-values) are between -90 and +90 degrees:
@@ -96,6 +101,7 @@ Point Query
    ]    
 }
 ```
+
 
 Bounding box query
 ``` json
@@ -135,6 +141,7 @@ Bounding box query
    ]    
 }
 ```
+
 
 An example of combining multiple search criteria:
 
@@ -178,6 +185,7 @@ An example of combining multiple search criteria:
    }    
 }
 ```
+
 
 It may be desirable to exclude some results which geospatially cover the whole earth. To do this, use the following filter criteria:
 
