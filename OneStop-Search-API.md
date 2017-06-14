@@ -2,7 +2,7 @@ The OneStop API provides a RESTful Search endpoint for search and discovery of d
 
 Querying for records containing the word 'temperature:
 
-```
+``` JSON
  {
       "queries":[
              {
