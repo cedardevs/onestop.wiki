@@ -152,7 +152,6 @@ We introduce new features and major changes with the following steps:
       ```
 
   1. Write code, write [[tests|Testing-Guidelines]]!  
-   ![Hard at work](https://media.giphy.com/media/11JTxkrmq4bGE0/giphy.gif)
 
   1. [Create a pull request](https://github.com/cires-ncei/onestop/compare) once development is complete and 
     request a review.
