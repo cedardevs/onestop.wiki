@@ -12,3 +12,7 @@ In order to mount a disk to the elastic search container, to either save the dat
 Spring configuration can be changed by setting environment variables in the compose file.
 
 For example, setting the service environment variable elasticsearch_host will overwrite the elasticsearch.host value in the application.yml.
+
+## Default Local Configuration
+
+The default docker-compose file provides a simple full-stack version of the OneStop project, including a single-node elastic search, the api, and the client. The client can be accessed at localhost:8080, the api at localhost:8097, and ElasticSearch at localhost:9200.
