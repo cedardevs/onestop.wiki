@@ -3,6 +3,8 @@ Configuring OneStop to run for development, testing, and production purposes is 
 
 Since OneStop is a Spring Boot application, it can easily take advantage of this externalized configuration. Spring will look for properties files, YAML files, environment variables, and command-line arguments in the order specified [here](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html). The compiled OneStop application includes an [application.yml](https://github.com/cires-ncei/onestop/blob/master/api/src/main/resources/application.yml) file that contains the default values noted in the aforementioned defaults.yml file. However, if Spring encounters additional configuration parameters in its step-through of specified locations, any or all of these parameters can be overwritten. Likewise, previously unspecified values may be added.
 
+Environment variables can easily be used to modify the configuration when using docker-compose. See [Docker](Docker) for more detail.
+
 # Running Locally
 For development purposes, the included application.yml file should suffice. If you wish to modify or add any configuration parameters though, an application.yml file placed at the onestop/api level will be ignored by git, safely allowing you to keep your customizations contained to your workspace. For developers, this is the ideal place to configure the UI banner and featured datasets, logging levels, and -- if you're feeling adventurous -- tinker with the Elasticsearch search configuration.
 
