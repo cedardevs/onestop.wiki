@@ -93,26 +93,25 @@ The OneStop project uses [semantic versioning](http://semver.org/) to number rel
 
 
 ## Git Workflow
-We have two main branches that are never deleted:
-  * `master` always points to the latest release
-  * `develop` contains changes being prepped for a release
+We have one main branch:
+  * `master` contains changes being prepped for a release, with tags marking each release
 
 Other branches in the project reflect either official releases or features in progress.
 
 ### Releases: Tags and Release Branches
 When it's time for the creation of a new release, the code is merged onto both `master` and a new major release branch, if applicable (`major.x.x`). Follow these steps to publish a release:
 
-  1. Branch off `develop` and use the branch name format `release/{version}`,
+  1. Branch off `master` and use the branch name format `release/{version}`,
      e.g.
 
       ```sh
       git fetch origin
-      git checkout -b release/1.0.0 origin/develop
+      git checkout -b release/1.0.0 origin/master
       ```
 
   1. Update the following version locations:
      * Client: version updated in `package.json` file
-     * Base project: version updated in the top-level `build.gradle` file
+     * Base project: version updated in the top-level `gradle.properties` file
 
   1. Open a [pull request] from your `release/` branch to merge into `master`.
      List the key changes for a release in the pull request description. (The
