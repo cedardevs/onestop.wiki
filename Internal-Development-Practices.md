@@ -132,22 +132,21 @@ When it's time for the creation of a new release, the code is merged onto both `
      * E.g., *release/3.0.0* stays as `release/3.x` whereas *release/3.1.2* is merged into `release/3.x` then deleted.
 
 ### Active Development
-Development on future releases exists on the `develop` branch until it is ready for release. 
+Development on future releases exists on the `master` branch until it is ready for release. 
 
 
 #### Bug Fixes
-Once a release branch has been created, new commits to it are strictly bug fixes. These may be pushed back to `develop` if the bug exists in the next release code as well. 
+Once a release branch has been created, new commits to it are strictly bug fixes. These may be pushed back to `master` or other working branches if the bug exists in the next release code as well. 
 
 Bug fixes are *only* applied to the most recent release branch; once a new release exists, prior releases are considered deprecated and known bugs will not be resolved in earlier release branches.
 
 #### New Features
 We introduce new features and major changes with the following steps:
-  1. Make a new branch off `develop`. As a naming convention, your branch name can be anything except `master`,
-       `develop`, or with the `release/` or `hotfix/` prefix:
+  1. Make a new branch off `master`. As a naming convention, your branch name can be anything except `master` or with the `release/` or `hotfix/` prefix:
 
       ```sh
       git fetch origin
-      git checkout -b feature/foo origin/develop
+      git checkout -b feature/foo origin/master
       ```
 
   1. Write code, write [[tests|Testing-Guidelines]]!  
@@ -155,7 +154,7 @@ We introduce new features and major changes with the following steps:
   1. [Create a pull request](https://github.com/cires-ncei/onestop/compare) once development is complete and 
     request a review.
 
-  1. Reviewer merges changes back into the `develop` branch and deletes working branch.
+  1. Reviewer merges changes back into the `master` branch and deletes working branch.
 
 
 
@@ -165,7 +164,7 @@ We introduce new features and major changes with the following steps:
 [new release]: https://github.com/cires-ncei/onestop/releases/new
 [pull request]: https://github.com/cires-ncei/onestop/compare
 [releases]: https://github.com/cires-ncei/onestop/releases
-[semver]: http://semver.org/
+[semantic versioning]: http://semver.org/
 [jfrog]: https://oss.jfrog.org/artifactory/webapp/#/home
 [github issues]: https://github.com/cires-ncei/onestop/issues/new
 [sprint board]: https://github.com/cires-ncei/onestop/projects/1
