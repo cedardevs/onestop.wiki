@@ -3,17 +3,17 @@
 * [Home](Home)
 * [System Overview](System-Overview)
 
-# Deployment
-
-* [Configuration](Application-Configuration-101)
-* [Client](Client-Deployment-Overview)
-* [API](API-Deployment-Overview)
-
 # Usage
 
 * [Supported Browsers](OneStop-Client-Supported-Browsers)
 * [Search](OneStop-Search-API)
 * [Data Load Process](Data-Load-Process)
+
+# Deployment
+
+* [Configuration](Application-Configuration-101)
+* [Client](Client-Deployment-Overview)
+* [API](API-Deployment-Overview)
 
 # Development
 
