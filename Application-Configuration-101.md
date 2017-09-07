@@ -1,5 +1,7 @@
 # The Configuration Process
-Configuring OneStop to run for development, testing, and production purposes is predominantly done via a configuration file. **A template, with the defaults used by the application, can be found in the repository [here](https://github.com/cires-ncei/onestop/blob/master/api/defaults.yml).**
+Configuring OneStop to run for development, testing, and production purposes is predominantly done via a configuration file.
+
+**See an example with the defaults in YML format [here](https://github.com/cires-ncei/onestop/blob/master/api/defaults.yml).**
 
 Since OneStop is a Spring Boot application, it can easily take advantage of this externalized configuration. Spring will look for properties files, YAML files, environment variables, and command-line arguments in the order specified [here](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html). The compiled OneStop application includes an [application.yml](https://github.com/cires-ncei/onestop/blob/master/api/src/main/resources/application.yml) file that contains the default values noted in the aforementioned defaults.yml file. However, if Spring encounters additional configuration parameters in its step-through of specified locations, any or all of these parameters can be overwritten. Likewise, previously unspecified values may be added.
 
@@ -25,16 +27,32 @@ Depending on how you have Elasticsearch setup, some or all of the available conf
 ### Logging Values
 Logging output is quite customizable and all possible configuration settings allowed by Spring boot (see [reference](http://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-logging.html)) can be used.
 
-### UI Value
-Some features of the associated UI are customizable via the API. A banner can be placed at the top of all pages, with a personalized message and color scheme (CSS colors). The defaults are white text against a red background. 
+### UI Values
+Some features of the associated UI are customizable via the API.
+
+A banner can be placed at the top of all pages, with a personalized message and color scheme (CSS colors). For example:
+
+```yml
+ui:
+  banner:
+    message: "This is a demo"
+    colors:
+      text: white
+      background: red
+```
 
 Additionally, featured data sets are customizable. Here's an example:
->     - title: GHRSST
->       searchTerm: ghrsst
->       imageUrl: "https://image.url.png"
->     - title: Digital Elevation Models
->       searchTerm: '"digital elevation"'
->       imageUrl: "https://image.url.jpg"
->     - title: NWLON and PORTS
->       searchTerm: +nwlon +ports
->       imageUrl: "https://image.url.png"
+
+```yml
+ui:
+  featured:
+    - title: GHRSST
+      searchTerm: ghrsst
+      imageUrl: "https://image.url.png"
+    - title: Digital Elevation Models
+      searchTerm: '"digital elevation"'
+      imageUrl: "https://image.url.jpg"
+    - title: NWLON and PORTS
+      searchTerm: +nwlon +ports
+      imageUrl: "https://image.url.png"
+```
