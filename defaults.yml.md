@@ -68,25 +68,25 @@
 `# Values to be passed to the UI client to configure its behavior,`  
 `# e.g. to set the message and color of the banner at the top`  
 
-`ui:`  
-   `banner:`  
-   `message: THIS IS A BETA RELEASE!`  
-   `colors:`  
-     `text: white`  
-     `background: red`  
+`#ui:`  
+`#  banner:`  
+`#  message: THIS IS A BETA RELEASE!`  
+`#  colors:`  
+`#    text: white`  
+`#    background: red`  
 
-`featured:`  
-      `- title: GHRSST`  
-        `searchTerm: ghrsst`  
-        `imageUrl: "https://podaac.jpl.nasa.gov/Podaac/thumbnails/DMI_OI-DMI-L4-GLOB-v1.0.jpg"`  
-      `- title: Digital Elevation Models`  
-        `searchTerm: '"digital elevation"'`  
-        `imageUrl: "https://www.ngdc.noaa.gov/dem/image/download/3583"`  
-      `- title: NWLON and PORTS`  
-        `searchTerm: +nwlon +ports`  
-        `imageUrl: "https://data.nodc.noaa.gov/cgi-bin/gfx?id=gov.noaa.nodc:NDBC-COOPS"`  
-      `- title: World Ocean Atlas 2013`  
-        `searchTerm: '"world ocean atlas"'`  
-        `imageUrl: "https://data.nodc.noaa.gov/cgi-bin/gfx?id=gov.noaa.nodc:0114815"`  
+`#featured:`  
+`#       - title: GHRSST`  
+`#       searchTerm: ghrsst`  
+`#       imageUrl: "https://podaac.jpl.nasa.gov/Podaac/thumbnails/DMI_OI-DMI-L4-GLOB-v1.0.jpg"`  
+`#       - title: Digital Elevation Models`  
+`#       searchTerm: '"digital elevation"'`  
+`#       imageUrl: "https://www.ngdc.noaa.gov/dem/image/download/3583"`  
+`#       title: NWLON and PORTS`  
+`#       searchTerm: +nwlon +ports`  
+`#       imageUrl: "https://data.nodc.noaa.gov/cgi-bin/gfx?id=gov.noaa.nodc:NDBC-COOPS"`  
+`#       - title: World Ocean Atlas 2013`  
+`#       searchTerm: '"world ocean atlas"'`  
+`#       imageUrl: "https://data.nodc.noaa.gov/cgi-bin/gfx?id=gov.noaa.nodc:0114815"`  
 
-`build.info`  
+`#info.version: 1.x.x`
