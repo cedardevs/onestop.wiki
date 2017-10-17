@@ -14,7 +14,8 @@
 
 * [Configuration](Application-Configuration-101)
 * [Client](Client-Deployment-Overview)
-* [API](API-Deployment-Overview)
+* [OneStop API](API-Deployment-Overview)
+* [CSW & OpenSearch APIs](CSW-&-OpenSearch-APIs)
 
 # Development
 
