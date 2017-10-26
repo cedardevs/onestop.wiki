@@ -1,4 +1,4 @@
-The OneStop API provides a Search endpoint for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/search` resource endpoint. Note that either a POST or GET request with a [correctly formatted JSON request body](https://github.com/cedardevs/onestop/blob/master/api/src/main/resources/onestop-request-schema.json) will work:
+The OneStop API provides a Search endpoint for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/search` resource endpoint. Note that either a POST or GET request with a correctly formatted JSON request body ([v1.3](https://github.com/cedardevs/onestop/blob/release/1.x/api/src/main/resources/onestop-request-schema.json), [v2.0](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/onestop-request-schema.json)) will work:
 
 ## Query Text 
 
