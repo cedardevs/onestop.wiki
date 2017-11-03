@@ -22,6 +22,7 @@
 * [Contribution Guidelines](Contribution-Guidelines)
 * [Internal Development Practices](Internal-Development-Practices)
 * [Docker](Docker)
+* [Release Prep Checklist)(Release-Checklist)
 
 # TODO
 
