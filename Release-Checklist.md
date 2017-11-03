@@ -89,6 +89,10 @@ CO-OPS
 - [ ] poor data quality (missing description, no geometry, etc) does not break the UI
 ```
 
+### Error conditions
+
+TBD
+
 ### Accessibility and 508 compliance
 
 TBD
