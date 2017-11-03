@@ -1,0 +1,1 @@
+This is a template checklist, which can be copied into an issue to help track release preparation activities.
