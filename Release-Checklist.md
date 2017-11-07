@@ -35,24 +35,25 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 DEM
 ```
-  - [ ] search for 'dem' lists 1 result
-  - [ ] cards show thumbnail images
+  - [ ] search for 'dem' lists 305 result
+  - [ ] cards show thumbnail images or generate thumbnail maps
+  - [ ] show more correctly loads additional results
   - [ ] facet hierarchy Data Theme shows:
-    - Land Surface (256)
-    - Oceans (278)
+    - Land Surface (255)
+    - Oceans (277)
     - Paleoclimate (6)
     - Terrestrial Hydrosphere (6)
   - [ ] facet hierarchy Data Resolution shows:
     - 1 meter - < 10 meters (8)
     - 1 meter - < 15 meters (1)
-    - 1 meter - < 30 meters (256)
+    - 1 meter - < 30 meters (255)
     - 1 meter - < 90 meters (2)
     - 100 meters - < 250 meters (1)
     - 30 meters - < 100 meters (1)
-    - < 1 meter (272)
+    - < 1 meter (271)
     - H: 1 meter - < 30 meters (6)
     - V: < 1 meter (8)
-  - [ ] filtering with start date 2009-11-11 00:00:00 has in 76 results
+  - [ ] filtering with start date 2009-11-11 00:00:00 has in 75 results
   - [ ] viewing a collection correctly shows
     - the title of the collection
     - the bounding box on a map
@@ -65,8 +66,7 @@ DEM
 CO-OPS
 ```
   - [ ] search for 'coops' lists 306 results
-  - [ ] show more correctly loads additional results
-  - [ ] cards show thumbnail images
+  - [ ] card shows thumbnail images
   - [ ] facet hierarchy Data Theme shows:
     - Atmosphere (1)
     - Oceans (1)
