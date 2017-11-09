@@ -6,7 +6,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 ```
 - [ ] Deploy the latest candidate to the SciApps demo site
-- [ ] Verify that the test data is loaded, or reset the indices and reload the data.
+- [ ] Reset the indices and reload the data.
 ```
 
 ### General checks
@@ -25,13 +25,64 @@ This is a template checklist, which can be copied into an issue (or multiple iss
   - [ ] Confirm supported browser docs: [Supported Browsers](https://github.com/cedardevs/onestop/wiki/OneStop-Client-Supported-Browsers)
 - [ ] Use chrome devtools mobile view to check how it looks on devices.
   - rotate to landscape views
-- [ ] General page functionality
-  - [ ] Summary lists expected number of collections and granules
+- [ ] Landing page functionality
+  - [ ] Summary lists expected number of collections (410) and granules (51)
   - [ ] Correct Version #
   - [ ] Links in the header menu and footer work
+- [ ] General page responsiveness (adjust window size between large and small)
+  - [ ] Does landing page adjust gracefully?
+  - [ ] Do header links collapse to hamburger menu on small window? 
+  - [ ] Do header and footer elements stay contained within their respective parent? 
+  - [ ] If all keyword categories are expanded on search page, do they stay visible (push footer down)? 
+  - [ ] Do result cards respond to page adjustments? 
+  - [ ] Does an open collection detail view realign elements cleanly on each tab?
 ```
 
-### Some specific searches and results verification
+### Search Verification
+
+#### Keywords
+```
+  - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 52. Confirm clicking `Show More Results` button loads 20 additional results, after 2 clicks button disappears and section header states 'Search Results (showing 52 of 52)'
+  - [ ] All cards show thumbnail images or black overlay in event image is slow to load/not available (external service; either of these are okay)
+  - [ ] Keywords Data Theme shows:
+    - Agriculture (1)
+    - Atmosphere (15)
+    - Biological Classification (1)
+    - Biosphere (1)
+    - Climate Indicators (1)
+    - Cryosphere (1)
+    - Oceans (51)
+  - [ ] Confirm keyword labels are rendered and functioning accurately:
+    - Drill down through Data Theme, verifying labels match 'Atmosphere' > 'Atmospheric Winds' > 'Surface Winds' > 'U/V Wind Components'.
+    - Select keyword above. Tag above collection cards reads 'U/V Wind Components'.
+    - Open collection card. Verify tag appears as 'U/V Wind Components' in 'Themes' section.
+    - Back to Keywords, confirm 'Anemometers' and 'MOCNESS Plankton Net' under 'Instruments' category.
+    - Select both in facet menu. Confirm string format is consistent in tags.
+    - Open collection card and confirm format again under 'Instruments' category.
+    - Look for last `search` request in browser dev tools. Confirm request payload is: 
+{"queries":[{"type":"queryText","value":"weather"}],"filters":[{"type":"facet","name":"science","values":["Atmosphere > Atmospheric Winds > Surface Winds > U/V Wind Components"]},{"type":"facet","name":"instruments","values":["ANEMOMETERS","MOCNESS > MOCNESS Plankton Net"]}],"facets":true,"page":{"max":20,"offset":0}}
+```
+
+#### Temporal
+```
+```
+
+#### Spatial
+```
+```
+
+
+  - [ ] Keywords Data Theme shows:
+  - [ ] Keywords Data Theme shows:
+  - [ ] Keywords Data Theme shows:
+  - [ ] Keywords Data Theme shows:
+
+
+
+  - [ ] Collection Detail View -- confirm the following against the data result attributes (found in the search request) for the single card rendered (title: '[...] (BCO-DMO)):
+    - Information on the card should ma
+
+
 
 DEM
 ```
