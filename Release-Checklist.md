@@ -94,6 +94,34 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 #### Collection View
 ```
+- [ ] Confirm title expands/collapses
+
+Summary Tab
+- [ ] Time range
+- [ ] No end date 
+- [ ] No time range
+- [ ] Spatial -- bounding box
+- [ ] Spatial -- point
+- [ ] Spatial -- no geometry
+- [ ] DSMM present
+- [ ] DSMM not available
+- [ ] Keywords
+
+Description Tab
+- [ ] Thumbnail image
+- [ ] No thumbnail image but spatial bounding available
+- [ ] No thumbnail or spatial bounding
+- [ ] Description 
+
+Matching Files Tab
+- [ ] Map rendering
+- [ ] Data types
+
+Access Tab
+- [ ] TBD
+
+Citation Tab
+- [ ] TBD
 ```
 
 #### Miscellaneous Edge Cases
@@ -103,16 +131,6 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 - [ ] Results with no spatial bounding & no thumbnail show world map
     - Search `TBD`. Confirm result card shows a world map.
 ```
-
-
-
-
-  - [ ] Collection Detail View -- confirm the following against the data result attributes (found in the search request) for the single card rendered (title: '[...] (BCO-DMO)):
-    - Information on the card should ma
-
-
-
-
 
 ### Error conditions
 
