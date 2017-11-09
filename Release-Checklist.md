@@ -65,17 +65,45 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 #### Temporal
 ```
+- [ ] Overlapping Allowed
+    - Start with a fresh search by selecting 'Fisheries' topic on Landing Page -- 2 results returned
+    - In time filter, select start as any day in 2010, apply to search and hit magnifying glass button to initiate new search -- now 1 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime after {day}, 2010)
+    - Clear time filter (X button) and initiate new search again -- back to 2 results
+    - Apply new time filter by selecting end as any day in 1990 and initiate new search -- 1 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime before {day}, 1990)
+- [ ] Overlapping Restricted
+    - TBD
+- [ ] Paleo Dates
+    - TBD
 ```
 
 #### Spatial
 ```
+- [ ] Rendering across dateline
+    - Search `"southern alaska coastal relief"` -- 1 result returned. 
+    - Inside collection summary tab, bounding coordinates read: 'Bounding box covering 170°, 48.5°, -130°, 66.5° (W, N, E, S).' 
+    - Map image shows enclosed area of Alaska.
+- [ ] Rendering across prime meridian
+    - Search `mediterranean` -- 17 results returned.
+    - Open GHRSST ODYSSEA collection (should be second result). Bounding coordinates read: 'Bounding box covering -18.5°, 30°, 36.5°, 46.5° (W, N, E, S).'
+    - Map image shows enclosed area of Mediterranean region in Europe.
+- [ ] Searching by geometry
+    - Search `water` -- 391 results returned.
+    - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 62 results returned.
+    - Apply 'Exclude Global' filter -- TBD results returned (need to reinstate this filter in the coming Spatial filter section)
 ```
 
+#### Collection View
+```
+```
 
-  - [ ] Keywords Data Theme shows:
-  - [ ] Keywords Data Theme shows:
-  - [ ] Keywords Data Theme shows:
-  - [ ] Keywords Data Theme shows:
+#### Miscellaneous Edge Cases
+```
+- [ ] Results with no thumbnail image show a map
+    - Search `Nikolski`. Returns 4 results, 2 of which have no thumbnail image and should instead render a map.
+- [ ] Results with no spatial bounding & no thumbnail show world map
+    - Search `TBD`. Confirm result card shows a world map.
+```
+
 
 
 
@@ -84,61 +112,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 
 
-DEM
-```
-  - [ ] search for 'dem' lists 305 result
-  - [ ] cards show thumbnail images or generate thumbnail maps
-  - [ ] show more correctly loads additional results
-  - [ ] facet hierarchy Data Theme shows:
-    - Land Surface (255)
-    - Oceans (277)
-    - Paleoclimate (6)
-    - Terrestrial Hydrosphere (6)
-  - [ ] facet hierarchy Data Resolution shows:
-    - 1 meter - < 10 meters (8)
-    - 1 meter - < 15 meters (1)
-    - 1 meter - < 30 meters (255)
-    - 1 meter - < 90 meters (2)
-    - 100 meters - < 250 meters (1)
-    - 30 meters - < 100 meters (1)
-    - < 1 meter (271)
-    - H: 1 meter - < 30 meters (6)
-    - V: < 1 meter (8)
-  - [ ] filtering with start date 2009-11-11 00:00:00 has in 75 results
-  - [ ] viewing a collection correctly shows
-    - the title of the collection
-    - the bounding box on a map
-    - the dates and coordinates
-  - [ ] the description tab shows the thumbnail image (if available), or the map (if available)
-  - [ ] the matching files tab correctly shows the access protocols and a list of data access links
-  - [ ] DEMs are expected to only have a single item listed under matching files
-  - [ ] data access links go to the expected locations
-```
-CO-OPS
-```
-  - [ ] search for 'coops' lists 306 results
-  - [ ] card shows thumbnail images
-  - [ ] facet hierarchy Data Theme shows:
-    - Atmosphere (1)
-    - Oceans (1)
-  - [ ] facet hierarchy does not have Data Resolution
-  - [ ] matching files tab shows FTP and Web protocols
-  - [ ] matching files tab shows the first 20 files
-  - [ ] hovering over a file correctly centers the map and highlights the specific file result
-  - [ ] the load more shows additional granules
-  - [ ] data access links go to the expected locations
-```
 
-### Edge cases, bug fixes, etc
-
-```
-- [ ] results with no thumbnail image show a map
-- [ ] map display for results that cross dateline and meridian boundaries
-  - [ ] the bounding box for the collection shows correctly
-  - [ ] granules show correctly, and have the correct behavior on hover
-    - verify both point and bounding box geometries in granules
-- [ ] poor data quality (missing description, no geometry, etc) does not break the UI
-```
 
 ### Error conditions
 
