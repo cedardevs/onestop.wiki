@@ -1,17 +1,15 @@
 This is a template checklist, which can be copied into an issue (or multiple issues) to help track release preparation activities.
 
+```
 ## Manual UI checks
 
 ### Set up the test environment
 
-```
 - [ ] Deploy the latest candidate to the SciApps demo site
 - [ ] Reset the indices and reload the data.
-```
 
 ### General checks
 
-```
 - [ ] Verify CSS changes work across browsers
   - [ ] IE 11 on AdminLan
   - [ ] Firefox latest
@@ -36,12 +34,11 @@ This is a template checklist, which can be copied into an issue (or multiple iss
   - [ ] If all keyword categories are expanded on search page, do they stay visible (push footer down)? 
   - [ ] Do result cards respond to page adjustments? 
   - [ ] Does an open collection detail view realign elements cleanly on each tab?
-```
 
 ### Search Verification
 
 #### Keywords
-```
+
   - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 52. Confirm clicking `Show More Results` button loads 20 additional results, after 2 clicks button disappears and section header states 'Search Results (showing 52 of 52)'
   - [ ] All cards show thumbnail images or black overlay in event image is slow to load/not available (external service; either of these are okay)
   - [ ] Keywords Data Theme shows:
@@ -61,10 +58,9 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Open collection card and confirm format again under 'Instruments' category.
     - Look for last `search` request in browser dev tools. Confirm request payload is: 
 {"queries":[{"type":"queryText","value":"weather"}],"filters":[{"type":"facet","name":"science","values":["Atmosphere > Atmospheric Winds > Surface Winds > U/V Wind Components"]},{"type":"facet","name":"instruments","values":["ANEMOMETERS","MOCNESS > MOCNESS Plankton Net"]}],"facets":true,"page":{"max":20,"offset":0}}
-```
 
 #### Temporal
-```
+
 - [ ] Overlapping Allowed
     - Start with a fresh search by selecting 'Fisheries' topic on Landing Page -- 2 results returned
     - In time filter, select start as any day in 2010, apply to search and hit magnifying glass button to initiate new search -- now 1 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime after {day}, 2010)
@@ -74,10 +70,9 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - TBD
 - [ ] Paleo Dates
     - TBD
-```
 
 #### Spatial
-```
+
 - [ ] Rendering across dateline
     - Search `"southern alaska coastal relief"` -- 1 result returned. 
     - Inside collection summary tab, bounding coordinates read: 'Bounding box covering 170°, 48.5°, -130°, 66.5° (W, N, E, S).' 
@@ -90,10 +85,9 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Search `water` -- 391 results returned.
     - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 62 results returned.
     - Apply 'Exclude Global' filter -- TBD results returned (need to reinstate this filter in the coming Spatial filter section)
-```
 
 #### Collection View
-```
+
 - [ ] Confirm title expands/collapses
 
 Summary Tab
@@ -122,15 +116,13 @@ Access Tab
 
 Citation Tab
 - [ ] TBD
-```
 
 #### Miscellaneous Edge Cases
-```
+
 - [ ] Results with no thumbnail image show a map
     - Search `Nikolski`. Returns 4 results, 2 of which have no thumbnail image and should instead render a map.
 - [ ] Results with no spatial bounding & no thumbnail show world map
     - Search `TBD`. Confirm result card shows a world map.
-```
 
 ### Error conditions
 
@@ -142,7 +134,6 @@ TBD
 
 ## Code verification
 
-```
 - [ ] update libraries to the latest, if possible
 - [ ] OWASP
 - [ ] Run retire -p on client code [Retire JS](https://retirejs.github.io/retire.js/)
