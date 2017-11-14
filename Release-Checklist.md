@@ -24,7 +24,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 - [ ] Use chrome devtools mobile view to check how it looks on devices.
   - rotate to landscape views
 - [ ] Landing page functionality
-  - [ ] Summary lists expected number of collections (410) and granules (51)
+  - [ ] Summary lists expected number of collections (413) and granules (51)
   - [ ] Correct Version #
   - [ ] Links in the header menu and footer work
 - [ ] General page responsiveness (adjust window size between large and small)
@@ -39,7 +39,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 #### Keywords
 
-  - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 52. Confirm clicking `Show More Results` button loads 20 additional results, after 2 clicks button disappears and section header states 'Search Results (showing 52 of 52)'
+  - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 53. Confirm clicking `Show More Results` button loads 20 additional results, after 2 clicks button disappears and section header states 'Search Results (showing 53 of 53)'
   - [ ] All cards show thumbnail images or black overlay in event image is slow to load/not available (external service; either of these are okay)
   - [ ] Keywords Data Theme shows:
     - Agriculture (1)
@@ -49,6 +49,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Climate Indicators (1)
     - Cryosphere (1)
     - Oceans (51)
+    - Spectral/Engineering (1)
   - [ ] Confirm keyword labels are rendered and functioning accurately:
     - Drill down through Data Theme, verifying labels match 'Atmosphere' > 'Atmospheric Winds' > 'Surface Winds' > 'U/V Wind Components'.
     - Select keyword above. Tag above collection cards reads 'U/V Wind Components'.
@@ -82,8 +83,8 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Open GHRSST ODYSSEA collection (should be second result). Bounding coordinates read: 'Bounding box covering -18.5°, 30°, 36.5°, 46.5° (W, N, E, S).'
     - Map image shows enclosed area of Mediterranean region in Europe.
 - [ ] Searching by geometry
-    - Search `water` -- 391 results returned.
-    - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 62 results returned.
+    - Search `water` -- 393 results returned.
+    - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 64 results returned.
     - Apply 'Exclude Global' filter -- TBD results returned (need to reinstate this filter in the coming Spatial filter section)
 
 #### Collection View
