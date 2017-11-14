@@ -95,7 +95,7 @@ Summary Tab
 - [ ] No end date 
 - [ ] No time range
 - [ ] Spatial -- bounding box
-- [ ] Spatial -- point
+- [ ] Spatial -- point (search `glacier`)
 - [ ] Spatial -- no geometry
 - [ ] DSMM present
 - [ ] DSMM not available
