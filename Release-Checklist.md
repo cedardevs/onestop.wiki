@@ -11,7 +11,9 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 ### General checks
 
 - [ ] Verify CSS changes work across browsers
-  - [ ] IE 11 on AdminLan
+  - [ ] IE 11
+    - [ ] on AdminLan
+    - [ ] on Windows
   - [ ] Firefox latest
     - [ ] on Mac
     - [ ] on AdminLan
