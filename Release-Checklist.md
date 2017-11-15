@@ -109,8 +109,11 @@ Description Tab
 - [ ] Description 
 
 Matching Files Tab
-- [ ] Map rendering
-- [ ] Data types
+- [ ] Map rendering & data types
+    - Search `ghrsst viirs`. First result should be "GHRSST GDS2 Level 2P Global Skin Sea Surface Temperature from the Visible Infrared Imaging Radiometer Suite (VIIRS) on the Suomi NPP satellite created by the NOAA Advanced Clear-Sky Processor for Ocean (ACSPO) (GDS version 2)"
+    - Under Matching Files tab, multiple granules with a variety of bounding boxes appear. Confirm in search request total count in 29.
+    - Access Protocols show Download, FTP, OPeNDAP, THREDDS.
+    - Click 'Show More Results' button. Access Protocols now includes Web.
 
 Access Tab
 - [ ] TBD
