@@ -54,7 +54,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Drill down through Data Theme, verifying labels match 'Atmosphere' > 'Atmospheric Winds' > 'Surface Winds' > 'U/V Wind Components'.
     - Select keyword above. Tag above collection cards reads 'U/V Wind Components'.
     - Open collection card. Verify tag appears as 'U/V Wind Components' in 'Themes' section.
-    - Back to Keywords, confirm 'Anemometers' and 'MOCNESS Plankton Net' under 'Instruments' category.
+    - Back to Keywords, confirm 'Anemometers' and 'MOCNESS Plankton Net' under 'Instruments' category have correct capitalization.
     - Select both in facet menu. Confirm string format is consistent in tags.
     - Open collection card and confirm format again under 'Instruments' category.
     - Look for last `search` request in browser dev tools. Confirm request payload is: 
