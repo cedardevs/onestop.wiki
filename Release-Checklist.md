@@ -116,12 +116,19 @@ Matching Files Tab
     - Under Matching Files tab, multiple granules with a variety of bounding boxes appear. Confirm in search request total count in 29.
     - Access Protocols show Download, FTP, OPeNDAP, THREDDS.
     - Click 'Show More Results' button. Access Protocols now includes Web.
+- [ ] Filtering granules -- time
+    - Search `coops`
+    - Open collection and go to 'Matching Files' tab. Search request shows 22 total granules matching.
+    - Apply time filter to search, filtering between 2016-12-01 and 2016-12-31. 
+    - Open collection and go to 'Matching Files' tab again. Search request now shows 10 total granules matching.
+- [ ] Filtering granules -- space
+    - Follow first two steps from above.
+    - Apply spatial filter to search with a bounding box enclosed around Hawaii.
+    - Open collection and go to 'Matching Files' tab again. Search request now shows `TBD` total granules matching.
 
 Access Tab
-- [ ] TBD
+- [ ] Confirm 3 rows in table of this tab -- Information, Download Data, and Distribution Formats
 
-Citation Tab
-- [ ] TBD
 
 #### Miscellaneous Edge Cases
 
