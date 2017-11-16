@@ -14,6 +14,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
   - [ ] IE 11
     - [ ] on AdminLan
     - [ ] on Windows
+    - note for css on IE (VirtualBox): You may have to manually clear the IE cache.
   - [ ] Firefox latest
     - [ ] on Mac
     - [ ] on AdminLan
