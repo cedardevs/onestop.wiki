@@ -144,7 +144,10 @@ TBD
 
 ### Accessibility and 508 compliance
 
-TBD
+- [ ] Run Chrome plugin WAVE (Web Accessibility Evaluation Tool) and check for errors on:
+  - landing page
+  - 508 search page
+  - 508 results page
 
 ## Code verification
 
