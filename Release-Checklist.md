@@ -154,5 +154,6 @@ TBD
 - [ ] update libraries to the latest, if possible
 - [ ] OWASP
 - [ ] Run retire -p on client code [Retire JS](https://retirejs.github.io/retire.js/)
-- [ ] Run /gradlew dependencyCheckAnalyze --info 
+- [ ] Run /gradlew dependencyCheckAnalyze --info
+- [ ] Ensure that included images are compressed in the git repo
 ```
