@@ -9,6 +9,7 @@
 * [Supported Browsers](OneStop-Client-Supported-Browsers)
 * [Search](OneStop-Search-API)
 * [Data Load Process](Data-Load-Process)
+* [Community Standards Support](OneStop-Support-for-Community-Standards)
 
 # Deployment
 
@@ -25,6 +26,5 @@
 * [Release Prep Checklist](Release-Checklist)
 
 # TODO
-
 * [Testing Guidelines](Testing-Guidelines)
 * [External Request Templates](External-Request-Templates)
