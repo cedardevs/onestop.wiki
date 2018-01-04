@@ -1,5 +1,5 @@
 In addition to the OneStop API (JSON API Standard), OneStop supports search using the Open Geospatial Consortium's (OGC) [Catalog Services for the Web](http://www.opengeospatial.org/standards/cat) (CSW) API, and the [OpenSearch](http://www.opensearch.org) specification.
-***
+
 CSW Examples:
 
 * [GetCapabilities](https://sciapps.colorado.edu/onestop/api/csw?service=CSW&version=3.0.0&request=GetCapabilities)
