@@ -7,7 +7,7 @@
 # Usage
 
 * [Supported Browsers](OneStop-Client-Supported-Browsers)
-* [Search](OneStop-Search-API)
+* [Search API](OneStop-Search-API)
 * [Data Load Process](Data-Load-Process)
 * [Community Standards Support](OneStop-Support-for-Community-Standards)
 
@@ -15,7 +15,7 @@
 
 * [Configuration](Application-Configuration-101)
 * [Client](Client-Deployment-Overview)
-* [OneStop API](API-Deployment-Overview)
+* [OneStop Server](API-Deployment-Overview)
 * [CSW & OpenSearch APIs](CSW-&-OpenSearch-APIs)
 
 # Development
