@@ -230,10 +230,45 @@ Querying for granule records referencing a collection identifier:
   "queries": [
     {
       "type": "queryText",
-      "value": "coasts"
+      "value": "hydrographic surveys"
     }
   ],
   "filters": [
+    {
+      "type": "geometry",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.760009765625,
+              -37.03763967977139
+            ],
+            [
+              -82.760009765625,
+              48.32703913063476
+            ],
+            [
+              97.591552734375,
+              48.32703913063476
+            ],
+            [
+              97.591552734375,
+              -37.03763967977139
+            ],
+            [
+              -82.760009765625,
+              -37.03763967977139
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "datetime",
+      "after": "2000-01-01T00:00:00Z",
+      "before": "2018-01-24T00:00:00Z"
+    },
     {
       "type": "collection",
       "values": [
