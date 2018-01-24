@@ -223,7 +223,7 @@ An example of combining multiple search criteria:
 ## Query Granules 
 Once a collection has been identified, you can search against granule records using the collection identifier.
 
-Below is an example querying for granule records referencing a collection identifier:
+Below is an example querying for granule records referencing a collection identifier e.g. gov.noaa.ngdc:NOS_Hydrographic_Survey_Collection:
 
 ``` json
 {
