@@ -1,8 +1,8 @@
 The OneStop API provides a Search endpoint for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/search` resource endpoint. Note that either a POST or GET request with a correctly formatted JSON request body ([v1.3](https://github.com/cedardevs/onestop/blob/release/1.x/api/src/main/resources/onestop-request-schema.json), [v2.0](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/onestop-request-schema.json)) will work:
 
-## Query Text 
+## Query Collections
 
-Querying for records containing the word 'temperature':
+Querying for collection records containing the word 'temperature':
 
 ``` json
  {
@@ -220,5 +220,32 @@ An example of combining multiple search criteria:
 }
 ```
 
+## Query Granules 
+Once a collection has been identified, you can search against granule records using the collection identifier.
 
+Querying for granule records referencing a collection identifier:
+
+``` json
+{
+  "queries": [
+    {
+      "type": "queryText",
+      "value": "coasts"
+    }
+  ],
+  "filters": [
+    {
+      "type": "collection",
+      "values": [
+        "gov.noaa.ngdc:NOS_Hydrographic_Survey_Collection"
+      ]
+    }
+  ],
+  "facets": false,
+  "page": {
+    "max": 20,
+    "offset": 0
+  }
+}
+```
 
