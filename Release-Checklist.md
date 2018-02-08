@@ -9,7 +9,10 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 - [ ] Reset the indices and reload the data.
 
 ### General checks
-
+- [ ] Landing page functionality
+  - [ ] Correct Version # (visible in the footer of the page)
+  - [ ] "About Us" page lists expected number of collections (413) and granules (51). These numbers are reflective of the test data from Ansible (clean CU deployment with empty ElasticSearch); otherwise, they will likely be different values.
+  - [ ] Links in the header menu and footer work
 - [ ] Verify CSS changes work across browsers
   - [ ] IE 11
     - [ ] on AdminLan
@@ -24,18 +27,13 @@ This is a template checklist, which can be copied into an issue (or multiple iss
   - [ ] Safari
   - [ ] Opera
   - [ ] Confirm supported browser docs: [Supported Browsers](https://github.com/cedardevs/onestop/wiki/OneStop-Client-Supported-Browsers)
-- [ ] Use chrome devtools mobile view to check how it looks on devices.
+- [ ] Use chrome devtools mobile view to check how it looks on mobile devices and custom dimensions.
   - rotate to landscape views
-- [ ] Landing page functionality
-  - [ ] Summary lists expected number of collections (413) and granules (51)
-  - [ ] Correct Version #
-  - [ ] Links in the header menu and footer work
 - [ ] General page responsiveness (adjust window size between large and small)
   - [ ] Does landing page adjust gracefully?
-  - [ ] Do header links collapse to hamburger menu on small window? 
-  - [ ] Do header and footer elements stay contained within their respective parent? 
-  - [ ] If all keyword categories are expanded on search page, do they stay visible (push footer down)? 
-  - [ ] Do result cards respond to page adjustments? 
+  - [ ] Do header and footer elements maintain a reasonable placement in the page layout? 
+  - [ ] If all keyword categories are expanded on search page, do they stay visible (push footer down without clipping)? 
+  - [ ] Do result cards respond to page adjustments (proper flex behaviors)? 
   - [ ] Does an open collection detail view realign elements cleanly on each tab?
 
 ### Search Verification
@@ -63,7 +61,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Look for last `search` request in browser dev tools. Confirm request payload is: 
 {"queries":[{"type":"queryText","value":"weather"}],"filters":[{"type":"facet","name":"science","values":["Atmosphere > Atmospheric Winds > Surface Winds > U/V Wind Components"]},{"type":"facet","name":"instruments","values":["ANEMOMETERS","MOCNESS > MOCNESS Plankton Net"]}],"facets":true,"page":{"max":20,"offset":0}}
 
-#### Temporal
+#### Time Filter (Temporal)
 
 - [ ] Overlapping Allowed
     - Start with a fresh search by selecting 'Fisheries' topic on Landing Page -- 2 results returned
@@ -75,7 +73,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 - [ ] Paleo Dates
     - TBD
 
-#### Spatial
+#### Location Filter (Spatial)
 
 - [ ] Rendering across dateline
     - Search `"southern alaska coastal relief"` -- 1 result returned. 
@@ -133,21 +131,34 @@ Access Tab
 
 #### Miscellaneous Edge Cases
 
-- [ ] Results with no thumbnail image show a map
+- [ ] Results cards with no thumbnail image show a map
     - Search `Nikolski`. Returns 4 results, 2 of which have no thumbnail image and should instead render a map.
 - [ ] Results with no spatial bounding & no thumbnail show world map
     - Search `TBD`. Confirm result card shows a world map.
 
 ### Error conditions
 
-TBD
+#### Text Search Errors
+
+- [ ] entering with a blank text search field will result in an error message
+- [ ] starting a search with an asterisk '*' or question mark '?' will result in a corresponding error message
+- [ ] using an escape character '\' in the search field will result in a parsing error
+
+#### Spatial Search Errors
+
+- [ ] entering invalid bounding box coordinates, for example, West: -191, South: 90, East: 90, North: 90, will result in a relevant error message upon hitting the "Apply" button
+- [ ] leaving coordinates blank, for example, West: -180, South: *empty*, East: *empty*, North: *empty*, will result in a relevant error message upon hitting the "Apply" button
 
 ### Accessibility and 508 compliance
 
 - [ ] Run Chrome plugin WAVE (Web Accessibility Evaluation Tool) and check for errors on:
   - landing page
-  - 508 search page
-  - 508 results page
+  - main site (search header, left filter menu, results view, details views, about page, help page)
+  - 508 search page (to be removed)
+  - 508 results page (to be removed)
+
+- [ ] Run screen reader software in a Windows VM environment
+  - TBD
 
 ## Code verification
 
