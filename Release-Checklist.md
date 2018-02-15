@@ -163,8 +163,7 @@ Access Tab
 ## Code verification
 
 - [ ] update libraries to the latest, if possible
-- [ ] OWASP
 - [ ] Run retire -p on client code [Retire JS](https://retirejs.github.io/retire.js/)
-- [ ] Run /gradlew dependencyCheckAnalyze --info
+- [ ] OWASP - Run /gradlew dependencyCheckAnalyze --info
 - [ ] Ensure that included images are compressed in the git repo
 ```
