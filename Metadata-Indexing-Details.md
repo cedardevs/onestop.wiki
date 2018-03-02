@@ -30,7 +30,6 @@ The table below represents the fields parsed by the OneStop API and placed into 
 | **links** <sup>[details](#links)</sup>                        | <sub>`/MI_Metadata/distributionInfo/MD_Distribution//CI_OnlineResource`</sub> |
 | **contacts** <sup>[details](#contacts)</sup>                     | <sub>`/MI_Metadata//CI_ResponsibleParty` |
 | thumbnail                        | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/graphicOverview/MD_BrowseGraphic/fileName/ CharacterString`</sub> |
-| *modifiedDate*                   | <sub>`/MI_Metadata/dateStamp/Date` **OR** `/MI_Metadata/dateStamp/DateTime`</sub> |
 | *creationDate*                   | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/date/CI_Date/date/Date` where `./dateType/CI_DateTypeCode/[@codeListValue='creation']` in same `CI_Date` node</sub> |
 | *revisionDate*                   | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/date/CI_Date/date/Date` where `./dateType/CI_DateTypeCode/[@codeListValue='revision']` in same `CI_Date` node</sub> |
 | *publicationDate*                | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/date/CI_Date/date/Date` where `./dateType/CI_DateTypeCode/[@codeListValue='publication']` in same `CI_Date` node</sub> |
