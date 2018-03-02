@@ -17,7 +17,7 @@ All metadata documents must have a `<gmd:fileIdentifier>` tag containing either 
 Optionally, the record can also have a `<gmd:parentIdentifier>` tag (also containing
 either a `<gco:CharacterString>` or a `<gmx:Anchor>` tag) to indicate that the record is
 a child of another. In this case, the `parentIdentifier` of the child record must match
-the `fileIdentifier` of the parent record verbatim. For example:
+the `fileIdentifier` OR the `doi` of the parent record verbatim. For example:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
