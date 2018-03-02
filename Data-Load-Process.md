@@ -3,7 +3,7 @@ The system stores ISO XML metadata records in order to power its search results.
 All metadata documents must have a `<gmd:fileIdentifier>` tag containing either a
 `<gco:CharacterString>` or a `<gmx:Anchor>` tag with the identifier. For example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <gmi:MI_Metadata xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gmi="http://www.isotc211.org/2005/gmi">
   ...
@@ -19,7 +19,7 @@ either a `<gco:CharacterString>` or a `<gmx:Anchor>` tag) to indicate that the r
 a child of another. In this case, the `parentIdentifier` of the child record must match
 the `fileIdentifier` OR the `doi` of the parent record verbatim. For example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <gmi:MI_Metadata xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gmi="http://www.isotc211.org/2005/gmi">
   ...
