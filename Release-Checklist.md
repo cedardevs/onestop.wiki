@@ -128,15 +128,15 @@ Description Tab
 
 Matching Files Tab
 - [ ] Map rendering & data types
-    - Search `ghrsst viirs`. First result should be "GHRSST GDS2 Level 2P Global Skin Sea Surface Temperature from the Visible Infrared Imaging Radiometer Suite (VIIRS) on the Suomi NPP satellite created by the NOAA Advanced Clear-Sky Processor for Ocean (ACSPO) (GDS version 2)"
+    - Search `ghrsst viirs ACSPO`. 2nd result should be "GHRSST GDS2 Level 2P Global Skin Sea Surface Temperature from the Visible Infrared Imaging Radiometer Suite (VIIRS) on the Suomi NPP satellite created by the NOAA Advanced Clear-Sky Processor for Ocean (ACSPO) (GDS version 2)"
     - Under Matching Files tab, multiple granules with a variety of bounding boxes appear. Confirm in search request total count in 29.
-    - Access Protocols show Download, FTP, OPeNDAP, THREDDS.
-    - Click 'Show More Results' button. Access Protocols now includes Web.
+    - Access Protocols show Download, FTP, OPeNDAP, THREDDS and Web
 - [ ] Filtering granules -- time
-    - Search `coops`
+    - NOTE: this time filter will fail because we're no longer searching the flattened granules, and unconstrained end dates are a known issue with how we filter time
+    - Search `co-ops`
     - Open collection and go to 'Matching Files' tab. Search request shows 22 total granules matching.
     - Apply time filter to search, filtering between 2016-12-01 and 2016-12-31. 
-    - Open collection and go to 'Matching Files' tab again. Search request now shows 10 total granules matching.
+    - TBD for finishing granule view (current granule search always drops filters): Open collection and go to 'Matching Files' tab again. Search request now shows 10 total granules matching.
 - [ ] Filtering granules -- space
     - Follow first two steps from above.
     - Apply spatial filter to search with a bounding box enclosed around Hawaii.
@@ -152,12 +152,13 @@ Access Tab
 
 - [ ] entering with a blank text search field will result in an error message
 - [ ] starting a search with an asterisk '*' or question mark '?' will result in a corresponding error message
-- [ ] using an escape character '\' in the search field will result in a parsing error
+- [ ] using an escape character \\ in the search field will result in a parsing error
 
 #### Spatial Search Errors
 
 - [ ] entering invalid bounding box coordinates, for example, West: -191, South: 90, East: 90, North: 90, will result in a relevant error message upon hitting the "Apply" button
 - [ ] leaving coordinates blank, for example, West: -180, South: *empty*, East: *empty*, North: *empty*, will result in a relevant error message upon hitting the "Apply" button
+- [ ] entering a word 'foo' instead of a value
 
 ### Accessibility and 508 compliance
 
