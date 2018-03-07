@@ -84,9 +84,10 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Open GHRSST ODYSSEA collection (should be second result). Bounding coordinates read: 'Bounding box covering -18.5°, 30°, 36.5°, 46.5° (W, N, E, S).'
     - Map image shows enclosed area of Mediterranean region in Europe.
 - [ ] Searching by geometry
-    - Search `water` -- 393 results returned.
-    - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 64 results returned.
-    - Apply 'Exclude Global' filter -- TBD results returned (need to reinstate this filter in the coming Spatial filter section)
+    - Search `water` -- 351 results returned.
+    - Using map filter, draw a bounding box over the Mediterranean region and initiate new search -- 32 results returned.
+    - In bounding box text fields, enter: -32,-1,120,60 -- 32 results returned
+    - Apply 'Exclude Global' filter -- 10 results returned
 
 #### Collection View
 
