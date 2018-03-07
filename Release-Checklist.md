@@ -92,22 +92,38 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 #### Collection View
 
 - [ ] Confirm url changes to collections/details/UUID
+- [ ] search for ghrsst
+  - confirm collection has no "matching files" tab and reports 0 total files on the summary view
+  - summary tab displays bounding box
+  - shows DSMM rating
+- [ ] search for co-ops
+  - confirm first result has "matching files" tab and reports 22 total files on the summary view
+  - no end date displays as "[start] to Present"
+- [ ] search for weather
+  - first result has start and end date (2007-10-13 to 2016-02-14)
+- [ ] search glacier
+  - first result has point geometry on summary tab (Point at -49.815°, 69.222° (longitude, latitude))
+  - themes has a show all link
+  - only one instrument listed (no show all link)
+- [ ] search suvi
+  - No spatial bounding provided.
+  - videos tab exists
+  - DSMM not available
+  - themes has only 3 keywords, and no show all link
+  - instrument and platforms both say 'none provided'
+- [ ] the search above for weather with U/V Wind Components keyword lists 'show all' for instruments as well
+  - tip: paste in the query q=weather&f=science:Atmosphere%20%3E%20Atmospheric%20Winds%20%3E%20Surface%20Winds%20%3E%20U%2FV%20Wind%20Components
 
-Summary Tab
-- [ ] Time range
-- [ ] No end date 
-- [ ] No time range
-- [ ] Spatial -- bounding box
-- [ ] Spatial -- point (search `glacier`)
-- [ ] Spatial -- no geometry
-- [ ] DSMM present
-- [ ] DSMM not available
-- [ ] Keywords
+Data we should add to the test set:
+- [ ] No time range (in normal fields) / Paleo date (is no dates at all even possible?)
+- [ ] no spatial bounding or thumbnail
 
 Description Tab
-- [ ] Thumbnail image
+- [ ] Thumbnail image (most everything has these)
 - [ ] No thumbnail image but spatial bounding available
-- [ ] No thumbnail or spatial bounding
+  - search Nikolski, the 2nd result should have a map only, in both collection result card and description tab
+- [ ] Results with no spatial bounding & no thumbnail show world map
+  - TBD?
 - [ ] Description 
 
 Matching Files Tab
@@ -129,13 +145,6 @@ Matching Files Tab
 Access Tab
 - [ ] Confirm 3 rows in table of this tab -- Information, Download Data, and Distribution Formats
 
-
-#### Miscellaneous Edge Cases
-
-- [ ] Results cards with no thumbnail image show a map
-    - Search `Nikolski`. Returns 4 results, 2 of which have no thumbnail image and should instead render a map.
-- [ ] Results with no spatial bounding & no thumbnail show world map
-    - Search `TBD`. Confirm result card shows a world map.
 
 ### Error conditions
 
