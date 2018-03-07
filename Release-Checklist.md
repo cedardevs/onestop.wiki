@@ -91,7 +91,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 #### Collection View
 
-- [ ] Confirm title expands/collapses
+- [ ] Confirm url changes to collections/details/UUID
 
 Summary Tab
 - [ ] Time range
