@@ -64,10 +64,10 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 #### Time Filter (Temporal)
 
 - [ ] Overlapping Allowed
-    - Start with a fresh search by selecting 'Fisheries' topic on Landing Page -- 2 results returned
+    - Start with a fresh search by searching 'Tutuila' on Landing Page -- 4 results returned
     - In time filter, set start to any day in 2010 and apply -- now 1 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime after {day}, 2010)
-    - Clear time filter (X button) and initiate new search again -- back to 2 results
-    - Apply new time filter by selecting end to any day in 1990 and apply -- 1 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime before {day}, 1990)
+    - Clear time filter (X button) and initiate new search again -- back to 4 results
+    - Apply new time filter by selecting end to any day in 1990 and apply -- 3 result, 'Tutuila, American Samoa [...]' (AKA Return data covering anytime before {day}, 1990)
 - [ ] Overlapping Restricted
     - TBD
 - [ ] Paleo Dates
