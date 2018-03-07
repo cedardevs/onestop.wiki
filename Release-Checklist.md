@@ -40,7 +40,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 
 #### Keywords
 
-  - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 53. Confirm clicking `Show More Results` button loads 20 additional results, after 2 clicks button disappears and section header states 'Search Results (showing 53 of 53)'
+  - [ ] From landing page, click 'Weather' in Search By Topic. Results count is 25. Confirm clicking `Show More Results` button loads 20 additional results, after 1 click button disappears and section header states 'Search Results (showing 25 of 25)'
   - [ ] All cards show thumbnail images or black overlay in event image is slow to load/not available (external service; either of these are okay)
   - [ ] Keywords Data Theme shows:
     - Agriculture (1)
@@ -49,7 +49,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - Biosphere (1)
     - Climate Indicators (1)
     - Cryosphere (1)
-    - Oceans (51)
+    - Oceans (23)
     - Spectral/Engineering (1)
   - [ ] Confirm keyword labels are rendered and functioning accurately:
     - Drill down through Data Theme, verifying labels match 'Atmosphere' > 'Atmospheric Winds' > 'Surface Winds' > 'U/V Wind Components'.
