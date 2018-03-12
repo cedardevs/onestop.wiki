@@ -1,6 +1,6 @@
 The OneStop API request schema can be viewed [here](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/onestop-request-schema.json). All available functionality and request format requirements are detailed at length in this document. 
 
-The API provides three Search endpoints for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/collection/search`, `/onestop/api/granule/search`, and `/onestop/api/flattened-granule/search` resource endpoints. Note that either a POST or GET request with a correctly formatted JSON request body will work.
+The API provides three Search endpoints for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/search/collection`, `/onestop/api/search/granule`, and `/onestop/api/search/flattened-granule` resource endpoints. Note that either a POST or GET request with a correctly formatted JSON request body will work.
 
 All three endpoints expect the same request schema format to be used but return data of the type in the URL. 
 
