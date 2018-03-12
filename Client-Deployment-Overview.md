@@ -25,4 +25,4 @@ Note that the Metadata API application has other endpoints, e.g. for uploading m
 but that these endpoints are potentially destructive and should likely not be exposed to the public.
 
 ##### Configuration
-The client has no configuration of its own.
+For available client configuration and instructions, see [here](Application-Configuration-101#ui-values).
