@@ -11,7 +11,7 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 ### General checks
 - [ ] Landing page functionality
   - [ ] Correct Version # (visible in the footer of the page)
-  - [ ] "About Us" page lists expected number of collections (413) and granules (51). These numbers are reflective of the test data from Ansible (clean CU deployment with empty ElasticSearch); otherwise, they will likely be different values.
+  - [ ] "About Us" page lists expected number of collections (414) and granules (51). These numbers are reflective of the test data from Ansible (clean CU deployment with empty ElasticSearch); otherwise, they will likely be different values.
   - [ ] Links in the header menu and footer work
 - [ ] Verify CSS changes work across browsers
   - [ ] IE 11
