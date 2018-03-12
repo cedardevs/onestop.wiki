@@ -7,19 +7,22 @@ Note that the app requires NodeJS to be built from source (as it is concatenated
 but it has no dependency on node at runtime.
 
 ##### Dependencies
-The client assumes that it can make requests to `/onestop/api/info`, `/onestop/api/collection/search` and `/onestop/api/granule/search` in order to execute searches.
-Hence, a reverse proxy must be put into place from that path to the api application.
-For example, if you are hosting the client using `httpd` and the api application is running
-on the same host, you could add the following to your `httpd.conf`:
+In order to execute searches and display correct information, the client assumes that it can make requests to: 
+- `/onestop/api/actuator/info`
+- `/onestop/api/uiConfig`
+- `/onestop/api/collection` 
+- `/onestop/api/granule` 
+- `/onestop/api/search`
+
+Hence, a reverse proxy must be put into place from that path to the Search API application. For example, if you are hosting the client using `httpd` and the Search API application is running on the same host, you could add the following to your `httpd.conf`:
 
 ```
-ProxyPass        /onestop/api/search http://localhost:8097/onestop/api/collection/search
-ProxyPassReverse /onestop/api/search http://localhost:8097/onestop/api/collection/search
+ProxyPass        /onestop/api/search http://localhost:8097/onestop/api/search
+ProxyPassReverse /onestop/api/search http://localhost:8097/onestop/api/search
 ```
 
-Note that the API application has other endpoints, e.g. for uploading metadata and triggering indexing,
-But that these endpoint are potentially destructive and should likely not be exposed to the public.
-The only endpoint that the client uses (so far) is the search endpoint.
+Note that the Metadata API application has other endpoints, e.g. for uploading metadata and triggering indexing,
+but that these endpoints are potentially destructive and should likely not be exposed to the public.
 
 ##### Configuration
 The client has no configuration of its own.
