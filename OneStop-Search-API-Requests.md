@@ -183,7 +183,7 @@ It may be desirable to exclude results which geospatially cover the whole earth.
 ## Pagination and Summarized Results
 The number of results returned can be specified by the `page` property object in your request body. Max specifies the maximum number of results to be returned. Offset indicates the number of results to skip. If no page element is found in the request, the API defaults to the first 10 results (i.e., `max` is 10 and `offset` is 0). In the example below, results returned would be numbers 41 through 60, assuming a request matching at least 60 documents. If the max value specified exceeds the number of matching results, all matching results will be returned. 
 
-**Please be mindful of the fact that paging through large result sets is far less efficient than revising your search criteria to match a smaller number of documents.**
+Elasticsearch imposes a hard limit of only the first 10,000 results returned. This is in place to protect the cluster as paging through a large result set is a very memory-intensive operation. **Therefore, please be mindful of this limitation and attempt to revise your search criteria to match a smaller number of documents.**
 
 The API defaults to a "summary" subset of fields (i.e., `title`, `thumbnail`, `spatialBounding`, `beginDate`, `beginYear`, `endDate`, `endYear`, `links`, `citeAsStatements`, and `internalParentIdentifier` for granules and flattened-granules) in the response for each result unless "summary: false" is included in the request body.
 ``` json
