@@ -1,10 +1,12 @@
-The OneStop API provides three Search endpoints for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/collection/search`, `/onestop/api/granule/search`, and `/onestop/api/flattened-granule/search` resource endpoints. Note that either a POST or GET request with a [correctly formatted JSON request body](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/onestop-request-schema.json) will work.
+The OneStop API request schema can be viewed [here](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/onestop-request-schema.json). All available functionality and request format requirements are detailed at length in this document. 
 
-All three endpoints expect the same request schema format to be used but return data of the type in the URL. The API defaults to a "summary" subset of fields (i.e., `title`, `thumbnail`, `spatialBounding`, `beginDate`, `beginYear`, `endDate`, `endYear`, `links`, and `citeAsStatements`) in the response for each result unless "summary: false" is included in the request body (see first example below).
+The API provides three Search endpoints for search and discovery of data. The following are some examples of well-formatted queries for interacting with the OneStop `/onestop/api/collection/search`, `/onestop/api/granule/search`, and `/onestop/api/flattened-granule/search` resource endpoints. Note that either a POST or GET request with a correctly formatted JSON request body will work.
+
+All three endpoints expect the same request schema format to be used but return data of the type in the URL. 
 
 ## Query Collections
 
-Querying for collection records containing the word 'temperature', with summary results disabled:
+Querying for collection records containing the word 'temperature':
 
 ``` json
  {  
@@ -13,8 +15,7 @@ Querying for collection records containing the word 'temperature', with summary 
        "type" : "queryText",
        "value": "temperature"
      }       
-   ],
-   "summary": false    
+   ]
 }
 ```
 
@@ -52,9 +53,9 @@ When providing multiple queryText objects in your search request, keep in mind t
   - Example: `title:"Tsunami Inundation"`
   - Example: `keywords:(ice deformation)`
 
-## Facets Query
+## Facets (i.e., GCMD Keywords)
 
-All collection queries will have the option to return relevant facets as well. Facets assist by providing relevant categories and values for further filtering your search. To enable facets, add "facets: true" at the top-level of your query object:
+All queries will have the option to return relevant facets as well. Facets assist by providing relevant categories and values for further filtering your search. To enable facets, add "facets: true" at the top-level of your query object:
 
 ``` json
  {
@@ -84,8 +85,9 @@ To search on a returned facet, either alone or in combination with other criteri
   ]    
 }
 ```
+**NOTE: The text in** `values` **must match the facet exactly. OneStop does not include** `Earth Science` **or** `Earth Science Services` **at the beginning of the respective keyword categories, as demonstrated in the above example.**
 
-## Date Range Query
+## Date Range Filter
 
 Date ranges may be specified alone or in conjunction with other search criteria. Date formats follow the ISO 8601 format as listed in the example below. A valid date query may contain only the "before" or "after" value, or both:
 
@@ -101,13 +103,12 @@ Date ranges may be specified alone or in conjunction with other search criteria.
 }
 ```
 
-## Geospatial Query
+## Geospatial Filter
 
-The OneStop API supports geospatial queries using both point and bounding box queries. Valid Longitude values
+The OneStop API supports geospatial queries using valid GeoJSON (see [this guide](https://macwright.org/2015/03/23/geojson-second-bite) for helpful info). Specify a `relation` value if you want your results and given spatial filter to relate in a way different from the default of "intersects" (see the request schema linked at the top of the page for all options).  Valid Longitude values
 (X-coordinates) are between -180 and +180, valid Latitude values (Y-values) are between -90 and +90 degrees:
 
-Point Query
-
+Point Filter & Contains Example
 ``` json
  {
   "filters": [
@@ -127,7 +128,7 @@ Point Query
 ```
 
 
-Bounding box query
+Bounding Box Filter & Intersects Example (`relation` is optional for "intersects")
 ``` json
  {
   "filters": [
@@ -179,7 +180,23 @@ It may be desirable to exclude results which geospatially cover the whole earth.
 }
 ```
 
-## Putting it all Together
+## Pagination and Summarized Results
+The number of results returned can be specified by the `page` property object in your request body. Max specifies the maximum number of results to be returned. Offset indicates the number of results to skip. If no page element is found in the request, the API defaults to the first 10 results (i.e., `max` is 10 and `offset` is 0). In the example below, results returned would be numbers 41 through 60, assuming a request matching at least 60 documents. If the max value specified exceeds the number of matching results, all matching results will be returned. 
+
+**Please be mindful of the fact that paging through large result sets is far less efficient than revising your search criteria to match a smaller number of documents.**
+
+The API defaults to a "summary" subset of fields (i.e., `title`, `thumbnail`, `spatialBounding`, `beginDate`, `beginYear`, `endDate`, `endYear`, `links`, `citeAsStatements`, and `internalParentIdentifier` for granules and flattened-granules) in the response for each result unless "summary: false" is included in the request body.
+``` json
+ {
+  "page": {
+    "max"   : 20,
+    "offset": 40
+  },
+  "summary": false    
+}
+```
+
+## Putting It All Together
 
 An example of combining multiple search criteria:
 
@@ -225,16 +242,16 @@ An example of combining multiple search criteria:
 ```
 
 ## Query Granules 
-Once a collection has been identified, you can search against granule records using the collection identifier.
+Once a collection has been identified, you can search against granule records using the collection identifier. A list of collection identifiers can be provided here.
 
-Below is an example querying for granule records referencing a collection identifier (use "id" value):
+Below is an example querying for granule records referencing a collection identifier (use the collection's "id" value here):
 
 ``` json
 {
   "queries": [
     {
       "type" : "queryText",
-      "value": "hydrographic surveys"
+      "value": "+hydrographic +surveys"
     }
   ],
   "filters": [
@@ -289,4 +306,6 @@ Below is an example querying for granule records referencing a collection identi
 ```
 
 ## GETting a record
-The full metadata for a specific record of any of the three types can be requested using a GET request to the `/onestop/api/{type}/{id}` endpoints, where `{type}` is collection, granule, or flattened-granule, and `{id}` is the "id" value returned in the search results. 
+The full metadata for a specific record of any of the three types can be requested using a GET request to the `/onestop/api/{type}/{id}` endpoints, where `{type}` is collection, granule, or flattened-granule, and `{id}` is the "id" value returned in the search results. For collections, a total count of granules connected to that collection is returned in the `meta` portion of the response.
+
+Sending a GET request to any of the `/onestop/api/{type}` endpoints, where no ID is specified, returns information about that type as a whole. At present, this information is limited to the total number of documents of the specified type available to search in OneStop.
