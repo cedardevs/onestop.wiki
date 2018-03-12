@@ -98,9 +98,9 @@ The table below shows all possible fields for a document returned by the OneStop
 | largerWorks.link.linkUrl<sup>C</sup>            |      N     	|      -      	|        	|
 | largerWorks.link.linkDescription<sup>C</sup>    |      N     	|      -      	|        	|
 | largerWorks.link.linkFunction<sup>C</sup>       |      N     	|      -      	|        	|
-| useLimitation<sup>C</sup>                       |      N     	|      N      	|        	|
-| legalConstraints<sup>C</sup>                    |      N     	|      N      	|        	|
-| accessFeeStatement<sup>C</sup>                  |      N     	|      N      	|        	|
-| orderingInstructions<sup>C</sup>                |      N     	|      N      	|        	|
-| edition<sup>C</sup>                             |      N     	|      N      	|        	|
+| useLimitation<sup>C</sup>                       |      N     	|      -      	|        	|
+| legalConstraints<sup>C</sup>                    |      N     	|      -      	|        	|
+| accessFeeStatement<sup>C</sup>                  |      N     	|      -      	|        	|
+| orderingInstructions<sup>C</sup>                |      N     	|      -      	|        	|
+| edition<sup>C</sup>                             |      N     	|      -      	|        	|
 | dsmmAverage<sup>C</sup>                         |      Y     	|      -      	|        	|
