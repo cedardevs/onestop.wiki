@@ -7,7 +7,8 @@
 # Usage
 
 * [Supported Browsers](OneStop-Client-Supported-Browsers)
-* [Search API](OneStop-Search-API)
+* [Search API Requests](OneStop-Search-API-Requests)
+* [Search API Responses](OneStop-Search-API-Responses)
 * [Data Load Process](Data-Load-Process)
 * [Community Standards Support](OneStop-Support-for-Community-Standards)
 
