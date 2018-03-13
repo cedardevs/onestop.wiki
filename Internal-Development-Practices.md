@@ -12,9 +12,10 @@ This document outlines our Agile practices and how we utilize GitHub for managin
 ## Sprints
 The work-in-progress is always depicted via the issues and pull requests found on our [current sprint board][sprint board]. 
 
-Issues in the `Todo` column are in priority order and worked on from the top down. In order to track the work done, all commits should be linked to their corresponding issues in one of two ways:
+Issues in the `Todo` column are in priority order and worked on from the top down. In order to track the work done, all commits should be linked to their corresponding issues in one of three ways:
   * Referencing the issue number (n) in your commit message with `#n`
   * With a comment on the commit message (through GitHub) with the issue number appended
+  * If working on a branch, prepend pull request with `n-`. In the description, all issues in this branch are automatically linked to the pull request (and moved on the waffle board) if `Resolves #n` is written for every issue.
 
 Completed work is moved into the `Ready to Review` column, where another team member will review the associated commits and, if found acceptable, move the issue to `Done` and close it. All team members should participate in reviewing work and strive to keep the number of issues in the `Ready to Review` column below 10. 
 
