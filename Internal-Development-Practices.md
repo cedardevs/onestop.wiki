@@ -116,7 +116,7 @@ We introduce new features and major changes with the following steps:
       git checkout -b feature/foo origin/master
       ```
 
-  1. Write code, write [[tests|Testing-Guidelines]]!  
+  1. Write code, write tests!  
 
   1. [Create a pull request](https://github.com/cedardevs/onestop/compare) once development is complete and 
     request a review.
