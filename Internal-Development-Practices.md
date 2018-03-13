@@ -7,7 +7,6 @@ This document outlines our Agile practices and how we utilize GitHub for managin
 * [[Epics, User Stories, and Bugs|Internal-Development-Practices#epics-user-stories-and-bugs]]
 * [[Versioning|Internal-Development-Practices#versioning]]
 * [[Git Workflow|Internal-Development-Practices#git-workflow]]
-* [[Teammate of the Month|Internal-Development-Practices#teammate-of-the-month]]
 
 
 ## Sprints
