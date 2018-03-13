@@ -25,7 +25,3 @@
 * [Internal Development Practices](Internal-Development-Practices)
 * [Docker](Docker)
 * [Release Prep Checklist](Release-Checklist)
-
-# TODO
-* [Testing Guidelines](Testing-Guidelines)
-* [External Request Templates](External-Request-Templates)
