@@ -11,7 +11,7 @@ We encourage you to read this project’s contributing policy (you are here), it
 
 ### Submitting an issue
 
-To help us get a better understanding of the issue you’re submitting, follow our [[issue template|External-Request-Templates#issues]] and the guidelines it describes.
+To help us get a better understanding of the issue you’re submitting, include detailed steps to replicate the issue along with expected behavior.
 
 ### Submitting a pull request
 
@@ -20,9 +20,8 @@ Here are a few guidelines to follow when submitting a pull request:
 1. Create a Github account or sign in to your existing account
 1. Fork this repo into your Github account (or just clone it if you’re a OneStop team member). Read more about [forking a repo on Github][github fork]
 
-1. Create a branch from `develop` that lightly defines what you’re working on (for example, add-styles).
-1. Once you’re ready to submit a pull request, fill out the [[pull request template|External-Request-Templates#pull-requests]] provided.
-1. Submit your pull request against the `develop` branch.
+1. Create a branch from `master` that lightly defines what you’re working on (for example, add-styles).
+1. Once you’re ready, submit a pull request against the `master` branch.
 
 Have questions or need help with setup? Open [an issue][github issues] via Github Issues
 
