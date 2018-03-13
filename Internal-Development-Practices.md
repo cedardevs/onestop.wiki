@@ -12,70 +12,54 @@ This document outlines our Agile practices and how we utilize GitHub for managin
 ## Sprints
 The work-in-progress is always depicted via the issues and pull requests found on our [current sprint board][sprint board]. 
 
-Issues in the TODO column are in priority order and worked on from the top down. In order to track the work done, all commits must be linked to their corresponding issues in one of two ways:
+Issues in the `Todo` column are in priority order and worked on from the top down. In order to track the work done, all commits should be linked to their corresponding issues in one of two ways:
   * Referencing the issue number (n) in your commit message with `#n`
   * With a comment on the commit message (through GitHub) with the issue number appended
 
-Completed work is moved into the Ready For Review column, where another team member will review the associated commits and, if found acceptable, move the issue to Done and close it. All team members should participate in reviewing work and strive to keep the number of issues in the Ready For Review column below 10. 
+Completed work is moved into the `Ready to Review` column, where another team member will review the associated commits and, if found acceptable, move the issue to `Done` and close it. All team members should participate in reviewing work and strive to keep the number of issues in the `Ready to Review` column below 10. 
 
-Work represented in the Done column is discussed in sprint reviews and the column is emptied at the start of the next sprint.
+Work represented in the `Done` column is discussed in sprint reviews and the column is emptied at the start of the next sprint.
 
 
 
 ## Sprint Planning
 Helpful links:
 * [Current Sprint board][sprint board]
-* [Open bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Abug%20no%3Aproject)
-* [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
-* [Epics board][epics board]
+* [Open bugs](https://github.com/cedardevs/onestop/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Abug%20no%3Aproject)
 
 Prior to beginning a sprint, the team holds a sprint planning meeting with the following steps to ensure we are working on the highest-priority issues. Except for absolutely critical, world-ending issues that may pop up during the course of our sprint, we agree as a team to stay focused on the work we define for ourselves at sprint planning.
 
 #### #1: Cleanup Sprint Board
-In the first step of the meeting we make sure all stories in the Done column of our current sprint board are closed before clearing out the column. After this, we verify stories in Ready For Review have been reviewed (then close them & remove from the board) or still need to be reviewed.
+In the first step of the meeting we make sure all stories in the `Done` column of our current sprint board are closed before clearing out the column. After this, we verify stories in `Ready to Review` have been reviewed (then close them & remove from the board) or still need to be reviewed.
 
 #### #2: Check Open Bugs
-So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs (see link at top of section). If any are critical, add them to the OneStop Current Sprint project. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues or if they are no longer relevant. In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
+So that we make sure not to forget any bugs that have been reported, before adding any other work to our upcoming sprint we will review all open bugs. If any are critical, add them to the `Todo` column. This is also a good opportunity to review if any bugs have actually been resolved via work in other issues or if they are no longer relevant. In such cases, we can note where the bug was resolved/deemed no longer a concern and close the issue.
 
-#### #3: Check Open Non-Bug/Non-Epic-Specific Issues
-In the event any smaller tasks have come in to our backlog that are neither bugs nor associated with an epic, we will review them during sprint planning. As is the case with bugs, anything deemed critical should be pulled into the upcoming sprint by adding it to the current sprint project. A link has been provided above with the correct filters pre-applied.
-
-#### #4: Review Pending Stories For Current Epics
-Looking at the epics board, we will pull in defined work from the two open epics to the current sprint that the team agrees we have the bandwidth to support. This is NOT where we define specific tasks to be worked for an epic; that is done during [[backlog refining|Internal-Development-Practices#backlog-refining]]. Work pulled into the upcoming sprint should already be clearly defined and ready to be worked on.
-
-#### #5: Add & Prioritize Cards From Triage to Current Sprint TODO
-Returning to the OneStop Current Sprint board, we now add cards from `+ Add cards (# new)` at the top right of the project. The ones we've added from steps 2 through 4 will be waiting under Triage. These cards should be placed in priority order (top down) in the TODO column.
+#### #3: Review Pending Stories For Current Epics
+Looking at the `Groomed` column, we will pull in defined work from the open epic(s) to the current sprint that the team agrees we have the bandwidth to support. This is NOT where we define specific tasks to be worked for an epic; that is done during [[backlog refining|Internal-Development-Practices#backlog-refining]]. Work pulled into the upcoming sprint should already be clearly defined and ready to be worked on.
 
 
 
 
 ## Backlog Refining
-Helpful links:
-* [Open bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aopen%20label%3Abug%20no%3Aproject)
-* [Issues that are not associated with an epic and are not bugs](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20-label%3Abug%20-label%3Afuture-feature)
-* [Future feature issues](https://github.com/cires-ncei/onestop/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20no%3Aproject%20label%3Afuture-feature%20)
-* [Epics board][epics board]
 
-Halfway through our sprints, the team holds a backlog refining meeting to flesh out user stories, brainstorm some of the work we expect to be a part of our epics-in-progress, and quickly review any open bugs/non-epic-specific issues. These steps are here to help us ensure we have enough clearly defined work before starting the next sprint.
+Halfway through our sprints, the team holds a backlog refining (AKA Grooming) meeting to flesh out user stories in `Backlog` and Epics. These steps are here to help us ensure we have enough clearly defined work before starting the next sprint.
 
 #### #1: Check Open Bugs
-This is our opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Likewise, we can double check open bugs have not already been resolved or become inapplicable.
+This is an opportunity to address whether we need to work on any critical bugs before our regularly scheduled sprint work is addressed. Likewise, we can double check open bugs have not already been resolved or become inapplicable.
 
-#### #2: Check Open Non-Bug/Non-Epic-Specific Issues
-As is covered in [[sprint planning|Internal-Development-Practices#3-check-open-non-bugnon-epic-specific-issues]], this is another chance to see if any critical work has come up that we need to prioritize over the planned sprint tasks.
+#### #2: Review Backlog Tasks of In-Progress Epics
+Add sufficient details to enable work on a task. Discuss potential areas of complexity or uncertainty and note them. Once the team agrees a task is sufficiently described, move to `Groomed` column.
 
-#### #3: Check Future Feature Issues
-...Just in case someone got overzealous at some point and opened an issue related to a backlogged epic. Said epic might be next up!
-
-#### #4: Review Epic Board
-This is our time to add some details to epics in progress as a team, whether this is half-baked notes or fleshing out an actual issue to be pulled into the next sprint at our sprint planning meeting.
+#### #3: Review Epics
+Add details to upcoming epics and create any tasks, adding them to `Backlog`.
 
 
 
 ## Epics, User Stories, and Bugs
-The OneStop team uses two GitHub boards to keep track of work -- [current sprint][sprint board] and [epics][epics board]. User stories and bugs are tracked as issues, and epics consist of multiple issues that together comprise a new feature or large chunk of work.
+User stories and bugs are tracked as issues, and epics consist of multiple issues that together comprise a new feature or large chunk of work.
 
-The team works together to loosely define and prioritize epics on the board. We aim to work on no more than two epics at a time, which have their own columns on the epics board with associated work represented as either issues or notes (to be defined into clear work eventually). If any issues are created that are associated with an epic that is low priority at the time, it should be tagged with the `future-feature` label.
+The OneStop team's epics are found in the `Epic` column of our [sprint board][sprint board]. The team works together to define and prioritize epics on the board. We aim to work on no more than two epics at a time.
 
 In the event a bug is spotted, we use the `bug` label to identify the issue as such.
 
@@ -98,11 +82,9 @@ We have one main branch:
 Other branches in the project reflect either official releases or features in progress.
 
 ### Releases: Tags and Release Branches
-When it's time for the creation of a new release, the code is merged onto both `master` and a new major release branch, if applicable (`major.x.x`). Follow these steps to publish a release:
+When it's time for the creation of a new release, the code is merged onto both `master` and a new major release branch, if applicable (`major.#.x`). Follow these steps to publish a release:
 
-  1. Branch off `master` and use the branch name format `release/{version}`,
-     e.g.
-
+  1. Run the `promote.sh` script while on the `master` branch and merge the new tag to the appropriate release branch, e.g.,
       ```sh
       bash promote.sh  2.0.0-RC1 2.0.0-RC2
       git checkout release/2.x
@@ -110,27 +92,11 @@ When it's time for the creation of a new release, the code is merged onto both `
       git push
       ```
 
-  1. Update the following version locations:
-     * Client: version updated in `package.json` file
-     * Base project: version updated in the top-level `gradle.properties` file
-
-  1. Open a [pull request] from your `release/` branch to merge into `master`.
-     List the key changes for a release in the pull request description. (The
-     diff will show you exactly what has changed since the previous release.)
-
-  1. Tag the release on the `master` branch **or** create the tag when you
-     draft the release notes.
-
-  1. Write the release notes on GitHub: 
-     * [Draft the release][draft release] from the corresponding tag on the
-       `master` branch.
+  2. Write the release notes on GitHub: 
+     * [Draft the release][draft release] from the corresponding tag on the `master` branch.
      * Have at least one team member review the release notes.
-     * Publish the [release](https://github.com/cires-ncei/onestop/releases)
-       on GitHub.
+     * Publish the [release](https://github.com/cedardevs/onestop/releases) on GitHub.
 
-  1. If this is a major release, leave the new release branch in existence. Otherwise, merge the new release 
-     branch into the existing major release branch and delete the new release branch.
-     * E.g., *release/3.0.0* stays as `release/3.x` whereas *release/3.1.2* is merged into `release/3.x` then deleted.
 
 ### Active Development
 Development on future releases exists on the `master` branch until it is ready for release. 
@@ -152,7 +118,7 @@ We introduce new features and major changes with the following steps:
 
   1. Write code, write [[tests|Testing-Guidelines]]!  
 
-  1. [Create a pull request](https://github.com/cires-ncei/onestop/compare) once development is complete and 
+  1. [Create a pull request](https://github.com/cedardevs/onestop/compare) once development is complete and 
     request a review.
 
   1. Reviewer merges changes back into the `master` branch and deletes working branch.
@@ -160,13 +126,12 @@ We introduce new features and major changes with the following steps:
 
 
 
-[draft release]: https://github.com/cires-ncei/onestop/releases/new
+[draft release]: https://github.com/cedardevs/onestop/releases/new
 [git tag]: https://git-scm.com/book/en/v2/Git-Basics-Tagging
-[new release]: https://github.com/cires-ncei/onestop/releases/new
-[pull request]: https://github.com/cires-ncei/onestop/compare
-[releases]: https://github.com/cires-ncei/onestop/releases
+[new release]: https://github.com/cedardevs/onestop/releases/new
+[pull request]: https://github.com/cedardevs/onestop/compare
+[releases]: https://github.com/cedardevs/onestop/releases
 [semantic versioning]: http://semver.org/
 [jfrog]: https://oss.jfrog.org/artifactory/webapp/#/home
-[github issues]: https://github.com/cires-ncei/onestop/issues/new
-[sprint board]: https://github.com/cires-ncei/onestop/projects/1
-[epics board]: https://github.com/cires-ncei/onestop/projects/4
+[github issues]: https://github.com/cedardevs/onestop/issues/new
+[sprint board]: https://waffle.io/cedardevs/onestop?source=cedardevs%2Fonestop
