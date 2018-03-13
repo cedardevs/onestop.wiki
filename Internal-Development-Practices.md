@@ -105,8 +105,10 @@ When it's time for the creation of a new release, the code is merged onto both `
      e.g.
 
       ```sh
-      git fetch origin
-      git checkout -b release/1.0.0 origin/master
+      bash promote.sh  2.0.0-RC1 2.0.0-RC2
+      git checkout release/2.x
+      git merge v2.0.0-RC1
+      git push
       ```
 
   1. Update the following version locations:
