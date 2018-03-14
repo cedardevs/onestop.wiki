@@ -1,7 +1,6 @@
 # Overview
 
 * [Home](Home)
-* [System Overview](System-Overview)
 * [Metadata Indexing Details](Metadata-Indexing-Details)
 
 # Usage
