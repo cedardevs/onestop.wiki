@@ -1,7 +1,157 @@
-# Indexed ISO Metadata Fields
-The table below represents the fields parsed by the OneStop API and placed into the Staging index. 
+# **WIP**!!!
 
-*Italicized* ES fields may be removed in the future; **bold** ES fields are ones that are actually objects in which several sub-elements of the XPath node are stored (e.g., `contacts` is an object with fields `individualName`, `organizationName`, and `role`).
+## Indexed ISO Metadata Fields
+All of the following fields are indexed for every data type (collection and granule). Click the links for more information on each field (i.e., XPaths used for parsing, explanations of created fields, sub-fields in instances where the listed field is actually an object, etc.).
+* [stagedDate](stageddate)
+* [fileIdentifier](fileidentifier)
+* [parentIdentifier](parentIdentifier)
+* [doi](doi)
+* [purpose](purpose)
+* [status](status)
+* [credit](credit)
+* [hierarchyLevelName](hierarchylevelname)
+* [title](title)
+* [alternateTitle](alternatetitle)
+* [description](description)
+* [keywords](keywords-general--specific)
+* [accessionValues](keywords-general--specific)
+* [gcmd](keywords-general--specific){Science, ScienceServices, Locations, Instruments, Platforms, Projects, DataCenters, HorizontalResolution, VerticalResolution, TemporalResolution}
+* [topicCategories](topiccategories)
+* [temporalBounding](temporalbounding)
+* [spatialBounding](spatialbounding)
+* [isGlobal](isglobal)
+* [acquisitionInstruments](acquisitioninstruments)
+* [acquisitionOperations](acquisitionoperations)
+* [acquisitionPlatforms](acquisitionplatforms)
+* [dataFormats](dataformats)
+* [links](links)
+* [contacts](contacts)
+* [creators](creators)
+* [publishers](publishers)
+* [thumbnail](thumbnail)
+* [thumbnailDescription](thumbnaildescription)
+* [creationDate](creationdate)
+* [revisionDate](revisiondate)
+* [publicationDate](publicationdate)
+* [citeAsStatements](citeasstatements)
+* [crossReferences](crossreferences)
+* [largerWorks](largerworks)
+* [useLimitation](uselimitation)
+* [legalConstraints](legalconstraints)
+* [accessFeeStatement](accessfeestatement)
+* [orderingInstructions](orderinginstructions)
+* [edition](edition)
+* [dsmm](dsmm-values){Accessibility, DataIntegrity, DataQualityAssessment, DataQualityAssurance, DataQualityControlMonitoring, Preservability, ProductionSustainability, TransparencyTraceability, Usability, Average}
+* [updateFrequency](updatefrequency)
+* [presentationForm](presentationform)
+* [services](services)
+
+## Fields In Detail
+_All parsed fields are nullable unless otherwise stated._
+
+#### `stagedDate`
+* Unix timestamp of when ISO metadata record was ingested into a Staging index. This field exists entirely for internal management purposes. When the ETL job runs every 10 minutes, it updates the Search indices with any records from Staging that have a `stagedDate` value newer than the max value of what is in the respective Search index.
+
+***
+
+#### `fileIdentifier`
+This field must be present.
+> (/gmi:MI_Metadata/gmd:fileIdentifier/gco:CharacterString)[1]
+
+***
+
+#### `parentIdentifier`
+Either path is ingested, in this order:
+> (/gmi:MI_Metadata/gmd:parentIdentifier/gmx:Anchor)[1] 
+
+> (/gmi:MI_Metadata/gmd:parentIdentifier/gco:CharacterString)[1]
+
+***
+
+#### `doi`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[@title="DOI"])[1]
+
+***
+
+#### `purpose`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:purpose)[1]
+
+***
+
+#### `status`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:status/gmd:MD_ProgressCode/@codeListValue)[1]
+
+***
+
+#### `credit`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:credit)[1]
+
+***
+
+#### `hierarchyLevelName`
+> (/gmi:MI_Metadata/gmd:hierarchyLevelName/gco:CharacterString)[1]
+
+***
+
+#### `title`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:title/gco:CharacterString)[1]
+
+***
+
+#### `alternateTitle`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:alternateTitle/gco:CharacterString)[1]
+
+***
+
+#### `description`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:abstract/gco:CharacterString)[1]
+
+***
+
+#### Keywords, General & Specific
+##### `keywords`
+##### `accessionValues`
+##### GCMD Keywords
+* gcmd{Science, ScienceServices, Locations, Instruments, Platforms, Projects, DataCenters, HorizontalResolution, VerticalResolution, TemporalResolution}
+#### `topicCategories`
+#### `temporalBounding`
+#### `spatialBounding`
+#### `isGlobal`
+#### `acquisitionInstruments`
+#### `acquisitionOperations`
+#### `acquisitionPlatforms`
+#### `dataFormats`
+#### `links`
+#### `contacts`
+#### `creators`
+#### `publishers`
+#### `thumbnail`
+#### `thumbnailDescription`
+#### `creationDate`
+#### `revisionDate`
+#### `publicationDate`
+#### `citeAsStatements`
+#### `crossReferences`
+#### `largerWorks`
+#### `useLimitation`
+#### `legalConstraints`
+#### `accessFeeStatement`
+#### `orderingInstructions`
+#### `edition`
+#### DSMM Values
+* {Accessibility, DataIntegrity, DataQualityAssessment, DataQualityAssurance, DataQualityControlMonitoring, Preservability, ProductionSustainability, TransparencyTraceability, Usability, Average}
+#### `updateFrequency`
+#### `presentationForm`
+#### `services`
+
+
+
+
+
+
+
+# Indexed ISO Metadata Fields
+The table below represents the fields parsed by the OneStop Metadata API and placed into the Staging indices. 
 
 | ES field                                    | XPath |
 |---------------------------------------------|-------|
