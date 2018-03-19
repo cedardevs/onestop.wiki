@@ -113,9 +113,44 @@ Either path is ingested, in this order:
 ##### `accessionValues`
 ##### GCMD Keywords
 * gcmd{Science, ScienceServices, Locations, Instruments, Platforms, Projects, DataCenters, HorizontalResolution, VerticalResolution, TemporalResolution}
+
+***
+
 #### `topicCategories`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:topicCategory//gmd:MD_TopicCategoryCode
+
+***
+
 #### `temporalBounding`
+The top level path of this object is:
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:temporalElement/gmd:EX_TemporalExtent/gmd:extent)[1]
+
+Sub-fields in the table below are relative to the above path, except for `description` (full path given in this case). For fields listed twice, either path is accepted but the first path takes precedence.
+
+| Sub-Field            | XPath |
+|----------------------|-------|
+| beginDate            | ./TimePeriod/beginPosition |
+| beginDate            | ./TimePeriod/begin/TimeInstant/timePosition |
+| beginIndeterminate   | ./TimePeriod/beginPosition[@indeterminatePosition] |
+| beginIndeterminate   | ./TimePeriod/begin/TimeInstant/timePosition[@indeterminatePosition] |
+| beginYear            | _This field is either parsed from `beginDate` or the text found in the path if it is a year further back than -292,275,055 (`beginDate` will be null in this case)._
+| endDate              | ./TimePeriod/endPosition |
+| endDate              | ./TimePeriod/end/TimeInstant/timePosition |
+| endIndeterminate     | ./TimePeriod/endPosition[@indeterminatePosition] |
+| endIndeterminate     | ./TimePeriod/end/TimeInstant/timePosition[@indeterminatePosition] |
+| endYear              | _This field is either parsed from `endDate` or the text found in the path if it is a year further back than -292,275,055 (`endDate` will be null in this case)._
+| instant              | ./TimeInstant/timePosition |
+| instantIndeterminate | ./TimeInstant/timePosition[@indeterminatePosition] |
+| description          | (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:description/gco:CharacterString)[1]
+
+***
+
 #### `spatialBounding`
+>
+ (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox)[1]
+
+***
+
 #### `isGlobal`
 #### `acquisitionInstruments`
 #### `acquisitionOperations`
@@ -126,7 +161,14 @@ Either path is ingested, in this order:
 #### `creators`
 #### `publishers`
 #### `thumbnail`
+
+***
+
 #### `thumbnailDescription`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:graphicOverview/gmd:MD_BrowseGraphic/gmd:fileDescription/gco:CharacterString)[1]
+
+***
+
 #### `creationDate`
 #### `revisionDate`
 #### `publicationDate`
@@ -137,7 +179,14 @@ Either path is ingested, in this order:
 #### `legalConstraints`
 #### `accessFeeStatement`
 #### `orderingInstructions`
+
+***
+
 #### `edition`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:edition/gco:CharacterString)[1]
+
+***
+
 #### DSMM Values
 * {Accessibility, DataIntegrity, DataQualityAssessment, DataQualityAssurance, DataQualityControlMonitoring, Preservability, ProductionSustainability, TransparencyTraceability, Usability, Average}
 #### `updateFrequency`
