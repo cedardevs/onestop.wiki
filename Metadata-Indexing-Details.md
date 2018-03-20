@@ -47,7 +47,7 @@ All of the following fields are indexed for every data type (collection and gran
 * [services](services)
 
 ## Fields In Detail
-_All parsed fields are nullable unless otherwise stated._
+### _All parsed fields are nullable unless otherwise stated._
 
 #### `stagedDate`
 * Unix timestamp of when ISO metadata record was ingested into a Staging index. This field exists entirely for internal management purposes. When the ETL job runs every 10 minutes, it updates the Search indices with any records from Staging that have a `stagedDate` value newer than the max value of what is in the respective Search index.
@@ -129,33 +129,93 @@ Sub-fields in the table below are relative to the above path, except for `descri
 
 | Sub-Field            | XPath |
 |----------------------|-------|
-| beginDate            | ./TimePeriod/beginPosition |
-| beginDate            | ./TimePeriod/begin/TimeInstant/timePosition |
-| beginIndeterminate   | ./TimePeriod/beginPosition[@indeterminatePosition] |
-| beginIndeterminate   | ./TimePeriod/begin/TimeInstant/timePosition[@indeterminatePosition] |
+| beginDate            | (./gml:TimePeriod/gml:beginPosition)[1] |
+| beginDate            | (./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition)[1] |
+| beginIndeterminate   | (./gml:TimePeriod/gml:beginPosition/@indeterminatePosition)[1] |
+| beginIndeterminate   | (./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
 | beginYear            | _This field is either parsed from `beginDate` or the text found in the path if it is a year further back than -292,275,055 (`beginDate` will be null in this case)._
-| endDate              | ./TimePeriod/endPosition |
-| endDate              | ./TimePeriod/end/TimeInstant/timePosition |
-| endIndeterminate     | ./TimePeriod/endPosition[@indeterminatePosition] |
-| endIndeterminate     | ./TimePeriod/end/TimeInstant/timePosition[@indeterminatePosition] |
+| endDate              | (./gml:TimePeriod/gml:endPosition)[1] |
+| endDate              | (./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition)[1] |
+| endIndeterminate     | (./gml:TimePeriod/gml:endPosition/@indeterminatePosition)[1] |
+| endIndeterminate     | (./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
 | endYear              | _This field is either parsed from `endDate` or the text found in the path if it is a year further back than -292,275,055 (`endDate` will be null in this case)._
-| instant              | ./TimeInstant/timePosition |
-| instantIndeterminate | ./TimeInstant/timePosition[@indeterminatePosition] |
+| instant              | (./gml:TimeInstant/gml:timePosition)[1] |
+| instantIndeterminate | (./gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
 | description          | (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:description/gco:CharacterString)[1]
 
 ***
 
 #### `spatialBounding`
->
- (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox)[1]
+The top level path of this object is:
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox)[1]
+
+From here, the vertices of the bounding box (which is stored as a GeoJSON Polygon) are determined by `./gmd:westBoundLongitutude/gco:Decimal` (plus east longitude, and north & south latitude). If `west == east` AND `north == south`, the geometry is interpreted as a GeoJSON Point. Likewise, if `west == east` OR `north == south`, the geometry is interpreted as a GeoJSON LineString. In the future, a geographic element in the metadata that is NOT a bounding box could be used to more accurately depict the spatial bounding.
 
 ***
 
 #### `isGlobal`
+This field is calculated upon ingest of the `spatialBounding` and set to **true** if and only if the data is a bounding box from [-180, 180] longitude and [-90 to 90] latitude.
+
+***
+
 #### `acquisitionInstruments`
+The top level path of this object is:
+> /gmi:MI_Metadata/gmi:acquisitionInformation/gmi:MI_AcquisitionInformation//gmi:MI_Instrument
+
+Sub-fields in the table below are relative to the above path. For fields listed twice, either path is accepted but the first path takes precedence.
+
+| Sub-Field                         | XPath |
+|-----------------------------------|-------|
+| instrumentIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
+| instrumentIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
+| instrumentType                    | (./gmi:type/gco:CharacterString)[1] |
+| instrumentType                    | (./gmi:type/gmx:Anchor)[1] |
+| instrumentDescription             | (./gmi:description/gco:CharacterString)[1] |
+
+***
+
 #### `acquisitionOperations`
+The top level path of this object is:
+> /gmi:MI_Metadata/gmi:acquisitionInformation/gmi:MI_AcquisitionInformation//gmi:MI_Operation
+
+Sub-fields in the table below are relative to the above path. For fields listed twice, either path is accepted but the first path takes precedence.
+
+| Sub-Field                        | XPath |
+|----------------------------------|-------|
+| operationIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
+| operationIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
+| operationType                    | (./gmi:type/gmi:MI_OperationTypeCode/@codeListValue)[1] |
+| operationStatus                  | (./gmi:status/gmd:MD_ProgressCode/@codeListValue)[1] |
+| operationDescription             | (./gmi:description/gco:CharacterString)[1] |
+
+***
+
 #### `acquisitionPlatforms`
+The top level path of this object is:
+> /gmi:MI_Metadata/gmi:acquisitionInformation/gmi:MI_AcquisitionInformation//gmi:MI_Platform
+
+Sub-fields in the table below are relative to the above path. For fields listed twice, either path is accepted but the first path takes precedence.
+
+| Sub-Field                       | XPath |
+|---------------------------------|-------|
+| platformIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
+| platformIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
+| platformDescription             | (./gmi:description/gco:CharacterString)[1] |
+| platformSponsor                 | ./gmi:sponsor/gmd:CI_ResponsibleParty/gmd:organisationName//gco:CharacterString |
+
+***
+
 #### `dataFormats`
+The top level path of this object is:
+> /gmi:MI_Metadata/gmd:distributionInfo/gmd:MD_Distribution//gmd:MD_Format
+
+| Sub-Field                 | XPath |
+|---------------------------|-------|
+| name                      | (./gmd:name/gco:CharacterString)[1] |
+| version                   | (./gmd:version/gco:CharacterString)[1] |
+
+***
+
 #### `links`
 #### `contacts`
 #### `creators`
@@ -204,12 +264,6 @@ The table below represents the fields parsed by the OneStop Metadata API and pla
 
 | ES field                                    | XPath |
 |---------------------------------------------|-------|
-| fileIdentifier                   | <sub>`/MI_Metadata/fileIdentifier/CharacterString`</sub> |
-| parentIdentifier                 | <sub>`/MI_Metadata/parentIdentifier/Anchor` **OR** `CharacterString`</sub> |
-| doi                              | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/identifier/MD_Identifier/code /Anchor` where `./authority/CI_Citation/title/CharacterString='Digital Object Identifier (DOI)'` in same `MD_Identifier` node</sub> |
-| title                            | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/title/CharacterString`</sub> |
-| alternateTitle                   | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/citation/CI_Citation/alternateTitle/CharacterString`</sub> |
-| description                      | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/abstract/CharacterString`</sub> |
 | keywords                         | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/descriptiveKeywords/MD_Keywords//keyword/ CharacterString` **OR** `Anchor`</sub> |
 | *topicCategories*                | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/topicCategory//MD_TopicCategoryCode`</sub> |
 | gcmdScience                      | <sub>Same path as `keywords` but only when `./thesaurusName/CI_Citation/title/CharacterString` in same `keyword` node contains 'gcmd' and 'science' (not case-sensitive)</sub> |
@@ -219,9 +273,6 @@ The table below represents the fields parsed by the OneStop Metadata API and pla
 | gcmdProjects                     | <sub>Same path as `keywords` but only when `./thesaurusName/CI_Citation/title/CharacterString` in same `keyword` node contains 'gcmd' and 'project' (not case-sensitive)</sub> |
 | gcmdDataCenters                  | <sub>Same path as `keywords` but only when `./thesaurusName/CI_Citation/title/CharacterString` in same `keyword` node contains 'gcmd' and 'data center' (not case-sensitive)</sub> |
 | gcmdDataResolution               | <sub>Same path as `keywords` but only when `./thesaurusName/CI_Citation/title/CharacterString` in same `keyword` node contains 'gcmd' and 'data resolution' (not case-sensitive)</sub> |
-| **temporalBounding** <sup>[details](#temporal-bounding)</sup>             | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/ extent/EX_Extent[@id='boundingExtent']/temporalElement/EX_TemporalExtent/extent`</sub> |
-| **spatialBounding** <sup>[details](#spatial-bounding)</sup>             | <sub>`/MI_Metadata/identificationInfo/MD_DataIdentification/ extent/EX_Extent[@id='boundingExtent']/geographicElement/EX_GeographicBoundingBox`</sub> |
-| isGlobal                         | <sub>*Field calculated on ingest*</sub> |
 | **acquisitionInstruments** <sup>[details](#acquisition-instruments)</sup>       | <sub>`/MI_Metadata/acquisitionInformation/MI_AcquisitionInformation/instrument//MI_Instrument`</sub> |
 | **acquisitionOperations** <sup>[details](#acquisition-operations)</sup>        | <sub>`/MI_Metadata/acquisitionInformation/MI_AcquisitionInformation/operation//MI_Operation`</sub> |
 | **acquisitionPlatforms** <sup>[details](#acquisition-platforms)</sup>         | <sub>`/MI_Metadata/acquisitionInformation/MI_AcquisitionInformation/platform//MI_Platform`</sub> |
@@ -245,17 +296,7 @@ The table below represents the fields parsed by the OneStop Metadata API and pla
 
 --------------------------------------
 
-### Temporal Bounding:
-While these fields are all parsed, search with time filters uses beginDate and endDate only.
 
-| Sub-Field                         | XPath |
-|-----------------------------------|-------|
-| beginDate                         | ./TimePeriod/beginPosition **OR** ./TimePeriod/begin/TimeInstant/timePosition |
-| *beginIndeterminate*              | ./TimePeriod/beginPosition[@indeterminatePosition] **OR** ./TimePeriod/begin/TimeInstant/timePosition[@indeterminatePosition] |
-| endDate                           | ./TimePeriod/endPosition **OR** ./TimePeriod/end/TimeInstant/timePosition |
-| *endIndeterminate*                | ./TimePeriod/endPosition[@indeterminatePosition] **OR** ./TimePeriod/end/TimeInstant/timePosition[@indeterminatePosition] |
-| *instant*                         | ./TimeInstant/timePosition |
-| *instantIndeterminate*            | ./TimeInstant/timePosition[@indeterminatePosition] |
 
 
 ### Spatial Bounding:
@@ -313,3 +354,4 @@ For each CI_ResponsibleParty,
 | individualName                    | ./individualName/CharacterString **OR** ./individualName/Anchor |
 | organizationName                  | ./organisationName/CharacterString **OR** ./organisationName/Anchor |
 | role                              | ./role/CI_RoleCode[@codeListValue] |
+***
