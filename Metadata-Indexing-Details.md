@@ -56,55 +56,55 @@ All of the following fields are indexed for every data type (collection and gran
 
 #### `fileIdentifier`
 This field must be present.
-> (/gmi:MI_Metadata/gmd:fileIdentifier/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:fileIdentifier/gco:CharacterString[1]
 
 ***
 
 #### `parentIdentifier`
 Either path is ingested, in this order:
-> (/gmi:MI_Metadata/gmd:parentIdentifier/gmx:Anchor)[1] 
+> /gmi:MI_Metadata/gmd:parentIdentifier/gmx:Anchor[1] 
 
-> (/gmi:MI_Metadata/gmd:parentIdentifier/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:parentIdentifier/gco:CharacterString[1]
 
 ***
 
 #### `doi`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[@title="DOI"])[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[@title="DOI"][1]
 
 ***
 
 #### `purpose`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:purpose)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:purpose[1]
 
 ***
 
 #### `status`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:status/gmd:MD_ProgressCode/@codeListValue)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:status/gmd:MD_ProgressCode/@codeListValue[1]
 
 ***
 
 #### `credit`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:credit)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:credit[1]
 
 ***
 
 #### `hierarchyLevelName`
-> (/gmi:MI_Metadata/gmd:hierarchyLevelName/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:hierarchyLevelName/gco:CharacterString[1]
 
 ***
 
 #### `title`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:title/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:title/gco:CharacterString[1]
 
 ***
 
 #### `alternateTitle`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:alternateTitle/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:alternateTitle/gco:CharacterString[1]
 
 ***
 
 #### `description`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:abstract/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:abstract/gco:CharacterString[1]
 
 ***
 
@@ -123,31 +123,31 @@ Either path is ingested, in this order:
 
 #### `temporalBounding`
 The top level path of this object is:
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:temporalElement/gmd:EX_TemporalExtent/gmd:extent)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:temporalElement/gmd:EX_TemporalExtent/gmd:extent[1]
 
 Sub-fields in the table below are relative to the above path, except for `description` (full path given in this case). For fields listed twice, either path is accepted but the first path takes precedence.
 
 | Sub-Field            | XPath |
 |----------------------|-------|
-| beginDate            | (./gml:TimePeriod/gml:beginPosition)[1] |
-| beginDate            | (./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition)[1] |
-| beginIndeterminate   | (./gml:TimePeriod/gml:beginPosition/@indeterminatePosition)[1] |
-| beginIndeterminate   | (./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
+| beginDate            | ./gml:TimePeriod/gml:beginPosition[1] |
+| beginDate            | ./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition[1] |
+| beginIndeterminate   | ./gml:TimePeriod/gml:beginPosition/@indeterminatePosition[1] |
+| beginIndeterminate   | ./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
 | beginYear            | _This field is either parsed from `beginDate` or the text found in the path if it is a year further back than -292,275,055 (`beginDate` will be null in this case)._
-| endDate              | (./gml:TimePeriod/gml:endPosition)[1] |
-| endDate              | (./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition)[1] |
-| endIndeterminate     | (./gml:TimePeriod/gml:endPosition/@indeterminatePosition)[1] |
-| endIndeterminate     | (./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
+| endDate              | ./gml:TimePeriod/gml:endPosition[1] |
+| endDate              | ./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition[1] |
+| endIndeterminate     | ./gml:TimePeriod/gml:endPosition/@indeterminatePosition[1] |
+| endIndeterminate     | ./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
 | endYear              | _This field is either parsed from `endDate` or the text found in the path if it is a year further back than -292,275,055 (`endDate` will be null in this case)._
-| instant              | (./gml:TimeInstant/gml:timePosition)[1] |
-| instantIndeterminate | (./gml:TimeInstant/gml:timePosition/@indeterminatePosition)[1] |
-| description          | (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:description/gco:CharacterString)[1]
+| instant              | ./gml:TimeInstant/gml:timePosition[1] |
+| instantIndeterminate | ./gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
+| description          | /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:description/gco:CharacterString[1]
 
 ***
 
 #### `spatialBounding`
 The top level path of this object is:
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:geographicElement/gmd:EX_GeographicBoundingBox[1]
 
 From here, the vertices of the bounding box (which is stored as a GeoJSON Polygon) are determined by `./gmd:westBoundLongitutude/gco:Decimal` (plus east longitude, and north & south latitude). If `west == east` AND `north == south`, the geometry is interpreted as a GeoJSON Point. Likewise, if `west == east` OR `north == south`, the geometry is interpreted as a GeoJSON LineString. In the future, a geographic element in the metadata that is NOT a bounding box could be used to more accurately depict the spatial bounding.
 
@@ -166,11 +166,11 @@ Sub-fields in the table below are relative to the above path. For fields listed 
 
 | Sub-Field                         | XPath |
 |-----------------------------------|-------|
-| instrumentIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
-| instrumentIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
-| instrumentType                    | (./gmi:type/gco:CharacterString)[1] |
-| instrumentType                    | (./gmi:type/gmx:Anchor)[1] |
-| instrumentDescription             | (./gmi:description/gco:CharacterString)[1] |
+| instrumentIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString[1] |
+| instrumentIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[1] |
+| instrumentType                    | ./gmi:type/gco:CharacterString[1] |
+| instrumentType                    | ./gmi:type/gmx:Anchor[1] |
+| instrumentDescription             | ./gmi:description/gco:CharacterString[1] |
 
 ***
 
@@ -182,11 +182,11 @@ Sub-fields in the table below are relative to the above path. For fields listed 
 
 | Sub-Field                        | XPath |
 |----------------------------------|-------|
-| operationIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
-| operationIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
-| operationType                    | (./gmi:type/gmi:MI_OperationTypeCode/@codeListValue)[1] |
-| operationStatus                  | (./gmi:status/gmd:MD_ProgressCode/@codeListValue)[1] |
-| operationDescription             | (./gmi:description/gco:CharacterString)[1] |
+| operationIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString[1] |
+| operationIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[1] |
+| operationType                    | ./gmi:type/gmi:MI_OperationTypeCode/@codeListValue[1] |
+| operationStatus                  | ./gmi:status/gmd:MD_ProgressCode/@codeListValue[1] |
+| operationDescription             | ./gmi:description/gco:CharacterString[1] |
 
 ***
 
@@ -198,9 +198,9 @@ Sub-fields in the table below are relative to the above path. For fields listed 
 
 | Sub-Field                       | XPath |
 |---------------------------------|-------|
-| platformIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString)[1] |
-| platformIdentifier              | (./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor)[1] |
-| platformDescription             | (./gmi:description/gco:CharacterString)[1] |
+| platformIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gco:CharacterString[1] |
+| platformIdentifier              | ./gmi:identifier/gmd:MD_Identifier/gmd:code/gmx:Anchor[1] |
+| platformDescription             | ./gmi:description/gco:CharacterString[1] |
 | platformSponsor                 | ./gmi:sponsor/gmd:CI_ResponsibleParty/gmd:organisationName//gco:CharacterString |
 
 ***
@@ -213,8 +213,8 @@ Sub-fields in the table below are relative to the above path.
 
 | Sub-Field                 | XPath |
 |---------------------------|-------|
-| name                      | (./gmd:name/gco:CharacterString)[1] |
-| version                   | (./gmd:version/gco:CharacterString)[1] |
+| name                      | ./gmd:name/gco:CharacterString[1] |
+| version                   | ./gmd:version/gco:CharacterString[1] |
 
 ***
 
@@ -226,11 +226,11 @@ Sub-fields in the table below are relative to the above path.
 
 | Sub-Field                         | XPath |
 |-----------------------------------|-------|
-| linkName                          | (./gmd:name/gco:CharacterString)[1] |
-| linkProtocol                      | (./gmd:protocol/gco:CharacterString)[1] |
-| linkUrl                           | (./gmd:linkage/gmd:URL)[1] |
-| linkDescription                   | (./gmd:description/gco:CharacterString)[1] |
-| linkFunction                      | (./gmd:function/gmd:CI_OnLineFunctionCode/@codeListValue)[1] |
+| linkName                          | ./gmd:name/gco:CharacterString[1] |
+| linkProtocol                      | ./gmd:protocol/gco:CharacterString[1] |
+| linkUrl                           | ./gmd:linkage/gmd:URL[1] |
+| linkDescription                   | ./gmd:description/gco:CharacterString[1] |
+| linkFunction                      | ./gmd:function/gmd:CI_OnLineFunctionCode/@codeListValue[1] |
 
 ***
 
@@ -305,27 +305,130 @@ Sub-fields in the table below are relative to the bolded part of the above path.
 ***
 
 #### `creationDate`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:date/gmd:CI_Date[/dateType/CI_DateTypeCode[@codeListValue='creation']]/gmd:date/gco:Date)[1]
+
+***
+
 #### `revisionDate`
+> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:date/gmd:CI_Date[/dateType/CI_DateTypeCode[@codeListValue='revision']]/gmd:date/gco:Date)[1]
+
+***
+
 #### `publicationDate`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:date/gmd:CI_Date[dateType/CI_DateTypeCode[@codeListValue='publication']]/gmd:date/gco:Date[1]
+
+***
+
 #### `citeAsStatements`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:resourceConstraints/gmd:MD_LegalConstraints/gmd:otherConstraints/gco:CharacterString[text()[contains(.,'cite')]]
+
+Note: Text 'cite' is not case-sensitive.
+
+***
+
 #### `crossReferences`
+The top level path of this object is:
+> /gmd:MD_DataIdentification//gmd:aggregationInfo/gmd:MD_AggregateInformation[gmd:associationType/gmd:DS_AssociationTypeCode/@codeListValue='crossReference']/gmd:aggregateDataSetName/gmd:CI_Citation
+
+Sub-fields in the table below are relative to the above path.
+
+| Sub-Field                 | XPath |
+|---------------------------|-------|
+| title                     | ./gmd:title/gco:CharacterString[1] |
+| date                      | ./gmd:date/gmd:CI_Date/gmd:date/gco:Date[1] |
+| links.linkName            | .//gmd:CI_OnlineResource/gmd:name/gco:CharacterString |
+| links.linkProtocol        | .//gmd:CI_OnlineResource/gmd:protocol/gco:CharacterString |
+| links.linkUrl             | .//gmd:CI_OnlineResource/gmd:linkage/gmd:URL |
+| links.linkDescription     | .//gmd:CI_OnlineResource/gmd:description/gco:CharacterString |
+| links.linkFunction        | .//gmd:CI_OnlineResource/gmd:function/gmd:CI_OnLineFunctionCode/@codeListValue |
+
+***
+
 #### `largerWorks`
+The top level path of this object is:
+> /gmd:MD_DataIdentification//gmd:aggregationInfo/gmd:MD_AggregateInformation[gmd:associationType/gmd:DS_AssociationTypeCode/@codeListValue='largerWorkCitation']/gmd:aggregateDataSetName/gmd:CI_Citation
+
+Sub-fields in the table below are relative to the above path.
+
+| Sub-Field                 | XPath |
+|---------------------------|-------|
+| title                     | ./gmd:title/gco:CharacterString[1] |
+| date                      | ./gmd:date/gmd:CI_Date/gmd:date/gco:Date[1] |
+| links.linkName            | .//gmd:CI_OnlineResource/gmd:name/gco:CharacterString |
+| links.linkProtocol        | .//gmd:CI_OnlineResource/gmd:protocol/gco:CharacterString |
+| links.linkUrl             | .//gmd:CI_OnlineResource/gmd:linkage/gmd:URL |
+| links.linkDescription     | .//gmd:CI_OnlineResource/gmd:description/gco:CharacterString |
+| links.linkFunction        | .//gmd:CI_OnlineResource/gmd:function/gmd:CI_OnLineFunctionCode/@codeListValue |
+
+***
+
 #### `useLimitation`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:resourceConstraints/gmd:MD_Constraints/gmd:useLimitation/gco:CharacterString[1]
+
+***
+
 #### `legalConstraints`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:resourceConstraints/gmd:MD_LegalConstraints/gmd:otherConstraints/gco:CharacterString
+
+***
+
 #### `accessFeeStatement`
+> /gmi:MI_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionOrderProcess/gmd:MD_StandardOrderProcess/gmd:fees/gco:CharacterString[1]
+
+***
+
 #### `orderingInstructions`
+> /gmi:MI_Metadata/gmd:distributionInfo/gmd:MD_Distribution/gmd:distributionOrderProcess/gmd:MD_StandardOrderProcess/gmd:orderingInstructions/gco:CharacterString[1]
 
 ***
 
 #### `edition`
-> (/gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:edition/gco:CharacterString)[1]
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:edition/gco:CharacterString[1]
 
 ***
 
 #### DSMM Values
-* {Accessibility, DataIntegrity, DataQualityAssessment, DataQualityAssurance, DataQualityControlMonitoring, Preservability, ProductionSustainability, TransparencyTraceability, Usability, Average}
+A record has DSMM values if the following XPath is present:
+> /gmi:MI_Metadata/gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_ConceptualConsistency[gmd:nameOfMeasure/gco:CharacterString='Data Stewardship Maturity Assessment']
+
+From here, every DSMM value is collected with the path `./gmd:result/gmd:DQ_QuantitativeResult//gco:Record`, where the measure is determined by `./gmd:result/gmd:DQ_QuantitativeResult//gco:Record/gco:CodeListValue/@codeList[text()[substring-after(.,'#')]]` and the score is given by `./gmd:result/gmd:DQ_QuantitativeResult//gco:Record/gco:CodeListValue`.
+
+Measures are: 
+* Accessibility
+* DataIntegrity
+* DataQualityAssessment
+* DataQualityAssurance
+* DataQualityControlMonitoring
+* Preservability
+* ProductionSustainability
+* TransparencyTraceability
+* Usability
+
+The score text is mapped to a numerical value as defined in the table below:
+
+| CodeListValue       | Numerical Equivalent |
+|---------------------|-------|
+| notAvailable        | 0 |
+| adHoc               | 1 |
+| minimal             | 2 |
+| intermediate        | 3 |
+| advanced            | 4 |
+| optimal             | 5 |
+
+The dsmmAverage field is simply the mean average calculation of the numerical scores of the given measures.
+
+***
+
 #### `updateFrequency`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:resourceMaintenance/gmd:MD_MaintenanceInformation/gmd:maintenanceAndUpdateFrequency/gmd:MD_MaintenanceFrequencyCode/@codeListValue[1]
+
+***
+
 #### `presentationForm`
+> /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:citation/gmd:CI_Citation/gmd:presentationForm/gmd:CI_PresentationFormCode/@codeListValue[1]
+
+***
+
 #### `services`
 The entire block of XML is ingested and stored as a Base64-encoded string object. Multiple sections results in an array of these strings.
 > /gmi:MI_Metadata/gmd:identificationInfo//srv:SV_ServiceIdentification
