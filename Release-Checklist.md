@@ -25,7 +25,6 @@ This is a template checklist, which can be copied into an issue (or multiple iss
     - [ ] on Mac
     - [ ] on AdminLan
   - [ ] Safari
-  - [ ] Opera
   - [ ] Confirm supported browser docs: [Supported Browsers](https://github.com/cedardevs/onestop/wiki/OneStop-Client-Supported-Browsers)
 - [ ] Use chrome devtools mobile view to check how it looks on mobile devices and custom dimensions.
   - rotate to landscape views
