@@ -3,5 +3,4 @@ The OneStop Client leverages a modern build process and features, the output of 
 * Firefox
 * Edge
 * Internet Explorer 11
-* Opera
 * Safari
