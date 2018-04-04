@@ -91,30 +91,35 @@ This is a template checklist, which can be copied into an issue (or multiple iss
 #### Collection View
 
 - [ ] Confirm url changes to collections/details/UUID
-- [ ] search for ghrsst
-  - confirm collection has no "matching files" tab and reports 0 total files on the summary view
-  - summary tab displays bounding box
-  - shows DSMM rating
-- [ ] search for co-ops
-  - confirm first result has "matching files" tab and reports 22 total files on the summary view
-  - no end date displays as "[start] to Present"
-- [ ] search for weather
-  - first result has start and end date (2007-10-13 to 2016-02-14)
-- [ ] search glacier
+- [ ] Search `ghrsst`
+  - Confirm collection has 0 total matching files and therefore no link
+  - Overview tab displays bounding box
+  - Shows DSMM rating
+- [ ] Search `co-ops`
+  - Confirm first result has 22 matching files
+  - No end date so displays as "2013-03-01 to Present"
+- [ ] Search `weather`
+  - First result has start and end date (2007-10-13 to 2016-02-14)
+- [ ] Search `glacier`
   - first result has point geometry on summary tab (Point at -49.815°, 69.222° (longitude, latitude))
   - themes has a show all link
   - only one instrument listed (no show all link)
-- [ ] search suvi
-  - No spatial bounding provided.
+- [ ] Search `little rock`
+  - First result has line geometry on Overview tab ("Line from -7.7°, 51.5° (WS) to -7.7°, 51.6° (EN).")
+- [ ] Search `suvi`
+  - No spatial bounding provided. World map shown with no red bounding box.
   - videos tab exists
   - DSMM not available
   - themes has only 3 keywords, and no show all link
   - instrument and platforms both say 'none provided'
 - [ ] the search above for weather with U/V Wind Components keyword lists 'show all' for instruments as well
   - tip: paste in the query q=weather&f=science:Atmosphere%20%3E%20Atmospheric%20Winds%20%3E%20Surface%20Winds%20%3E%20U%2FV%20Wind%20Components
+- [ ] Search `paleoclimatology`
+  - 2 results returned
+  - For 'NOAA/WDS Paleoclimatology - A global planktic foraminifer census data set for the Pliocene ocean' collection, confirm date range: '-617905000 to -1601050-01-01'.  
 
 Data we should add to the test set:
-- [ ] No time range (in normal fields) / Paleo date (is no dates at all even possible?)
+- [ ] No time range (in normal fields) 
 - [ ] no spatial bounding or thumbnail
 
 Description Tab
@@ -125,11 +130,13 @@ Description Tab
   - TBD?
 - [ ] Description 
 
-Matching Files Tab
+Matching Files (Granule View)
 - [ ] Map rendering & data types
     - Search `ghrsst viirs ACSPO`. 2nd result should be "GHRSST GDS2 Level 2P Global Skin Sea Surface Temperature from the Visible Infrared Imaging Radiometer Suite (VIIRS) on the Suomi NPP satellite created by the NOAA Advanced Clear-Sky Processor for Ocean (ACSPO) (GDS version 2)"
-    - Under Matching Files tab, multiple granules with a variety of bounding boxes appear. Confirm in search request total count in 29.
+    - Confirm Citation Info is present and identifier value is 'gov.noaa.nodc:GHRSST-VIIRS_NPP-OSPO-L2P'.
+    - On Matching Files/granule view page, multiple granules with a variety of bounding boxes appear. Confirm in search request total count in 29.
     - Access Protocols show Download, FTP, OPeNDAP, THREDDS and Web
+    - Show all granules. Look for granule with fileIdentifier of 'GHRSST-VIIRS_NPP-OSPO-L2P-v2.4.20151225190000-OSPO-L2P_GHRSST-SSTskin-VIIRS_NPP-ACSPO_V2.40-v02.0-fv01.0.nc' (helps to find on page '190' as this will be the only match). Confirm in search request response that parentIdentifier value is 'doi:10.7289/V5PR7SX5'.
 - [ ] Filtering granules -- time
     - NOTE: this time filter will fail because we're no longer searching the flattened granules, and unconstrained end dates are a known issue with how we filter time
     - Search `co-ops`
