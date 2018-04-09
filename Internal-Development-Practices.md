@@ -72,11 +72,14 @@ Sometimes there may be work that is not a bug or related to any epics -- these i
 ## User Interface Development
 UI design, development and implementation can sometimes cause team conflict. In general, this conflict has been positive in nature but can sometimes lead to longer discussions that don't always feel productive. The team seeks to minimize this disruption by following a standard process supporting UI development.
 
-#### #1: Start with wire-frames.  The team has had good success working through initial UI design issues by developing mock-ups with a tool called [balsamiq](https://balsamiq.com/). Wire-frames allow us to document our UI designs more formally after whiteboard sessions, present wire-frames as preliminary designs to our stakeholders, and compare finished UI implementations with original concepts.
+#### #1: Start with wire-frames  
+The team has had good success working through initial UI design issues by developing mock-ups with a tool called [balsamiq](https://balsamiq.com/). Wire-frames allow us to document our UI designs more formally after whiteboard sessions, present wire-frames as preliminary designs to our stakeholders, and compare finished UI implementations with original concepts.
 
-#### #2: After wire-frames are completed and agreed to by the team, product owner, and stakeholders, implementation can begin.  We expect iteration and discussion to follow during implementation however when we are unable to achieve consensus the team agrees to defer a decision until stakeholders and project managers have had an opportunity to review and guide the team.
+#### #2: Iterate
+After wire-frames are completed and agreed to by the team, product owner, and stakeholders, implementation can begin.  We expect iteration and discussion to follow during implementation however when we are unable to achieve consensus the team agrees to defer a decision until stakeholders and project managers have had an opportunity to review and guide the team.
 
-#### #3: Throw the pony.  Recognizing that UI decisions, can be subjective the team is encouraged to recognize when a disagreement can not be resolved and to table the discussion by throwing the pony.  Refer to step above to further resolve the issue of contention.
+#### #3: Throw the pony  
+Recognizing that UI decisions, can be subjective the team is encouraged to recognize when a disagreement can not be resolved and to table the discussion by throwing the pony.  Refer to step above to further resolve the issue of contention.
 
 ## Versioning
 The OneStop project uses [semantic versioning](http://semver.org/) to number release versions. Semantic version numbers take the form `major.minor.patch`, where:
