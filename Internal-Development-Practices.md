@@ -79,7 +79,7 @@ The team has had good success working through initial UI design issues by develo
 After wire-frames are completed and agreed to by the team, product owner, and stakeholders, implementation can begin.  We expect iteration and discussion to follow during implementation however when we are unable to achieve consensus the team agrees to defer a decision until stakeholders and project managers have had an opportunity to review and guide the team.
 
 #### #3: Throw the pony  
-Recognizing that UI decisions, can be subjective the team is encouraged to recognize when a disagreement can not be resolved and to table the discussion by throwing the pony.  Refer to step above to further resolve the issue of contention.
+Recognizing that UI decisions can be subjective, the team is encouraged to recognize when a disagreement can not be resolved and to table the discussion by throwing the pony.  Refer to step above to further resolve an issue of contention.
 
 ## Versioning
 The OneStop project uses [semantic versioning](http://semver.org/) to number release versions. Semantic version numbers take the form `major.minor.patch`, where:
