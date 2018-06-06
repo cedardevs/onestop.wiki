@@ -30,7 +30,8 @@ OneStop API responses are built around the [JSON API Specification](http://jsona
           }
         }
       ], 
-      "services"            : [], 
+      "services"            : [],
+      "locations"           : [], 
       "instruments"         : [], 
       "platforms"           : [], 
       "projects"            : [], 
