@@ -1,0 +1,13 @@
+# Feature Toggles
+These are the current features in OneStop, their location, and default values.
+
+## API-metadata 
+### onestop/api-metadata/src/main/resources/application.yml
+* features.secure.upload: false
+* features.sitemap: false
+* features.secure.authorization: false
+* features.basicAuth.disabled: true
+
+## API-search
+### onestop/api-search/src/main/resources/application.yml
+* features.logstash.search: false
