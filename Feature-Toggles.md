@@ -10,4 +10,6 @@ These are the current features in OneStop, their location, and default values.
 
 ## API-search
 ### onestop/api-search/src/main/resources/application.yml
+
+* [Trending Searches](feature-trending-search) (default: false)
 * features.logstash.search: false
