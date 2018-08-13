@@ -4,7 +4,7 @@ These are the current features in OneStop, their location, and default values.
 ## API-metadata 
 ### onestop/api-metadata/src/main/resources/application.yml
 * features.secure.upload: false
-* features.sitemap: false
+* [Sitemap](Sitemap-feature-toggle) (default: false)
 * features.secure.authorization: false
 * features.basicAuth.disabled: true
 
