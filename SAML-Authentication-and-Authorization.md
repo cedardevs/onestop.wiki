@@ -59,6 +59,18 @@ If, for whatever reason, you are not up to this version and still have this erro
   * Steven Urciuoli - TEH-C-C <a href="mailto:steven.urciuoli@gsa.gov?Subject=login%2Egov%20Integration%20Questions" target="_top">steven.urciuoli@gsa.gov</a>
   * Vishal Iyer - QEACC <a href="mailto:vishal.iyer@gsa.gov?Subject=login%2Egov%20Integration%20Questions" target="_top">vishal.iyer@gsa.gov</a>
 
+- SP Metadata (configured through [login.gov Dashboard](https://dashboard.int.identitysandbox.gov/))
+
+#### login.gov screenshot of Dashboard w/test apps list
+[[https://github.com/cedardevs/onestop/blob/master/wiki/images/login-gov-dashboard.png|alt=login.gov dashboard]]
+
+#### login.gov screenshot of "SP Metadata" config for sciapps
+[[https://github.com/cedardevs/onestop/blob/master/wiki/images/login-gov-app-sciapps.png|alt=login.gov dashboard]]
+
+#### login.gov screenshot of "SP Metadata" config for localhost
+[[https://github.com/cedardevs/onestop/blob/master/wiki/images/login-gov-app-localhost.png|alt=login.gov dashboard]]
+
+
 [↑ return to table of contents](#toc)
 
 <a id="certificates-icam"></a>
