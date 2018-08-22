@@ -134,7 +134,7 @@ _You can probably ignore this step!_
 
 For the sake of development we are simply using a password for the keystore and not the key within the keystore, so this command is unnecessary.
 
-Note: If you DO set this, Keycloak’s JBoss implementation apparently needs this password to match the keystore password (weird), if setting a private key password at all.
+**Note**: If you DO set this, Keycloak’s JBoss implementation apparently needs this password to match the keystore password (weird), if setting a private key password at all.
 
 `keytool -keypasswd -alias sciapps.colorado.edu -keystore keystore.jks`
 
@@ -156,7 +156,7 @@ Enter keystore password: <this is the password you used to create the jks keysto
 - `features.secure.authorization` should be `true` if auth feature is **enabled**
 - `features.basicAuth.disabled` should be `false` if auth feature is **enabled**
 
-Note: settings below reflect a **disabled** auth feature.
+**Note**: settings below reflect a **disabled** auth feature.
 ```
 security.ignored: /**
 features.secure.upload: false
@@ -174,7 +174,7 @@ user.roles: elliott.richerson@noaa.gov:ADMIN;bao.nguyen@noaa.gov:ADMIN
 ---
 #### keystore config
 
-Note: `key-password` only needs to be set if the JKS keystore has a password on the private key inside the key store. For our development cert on sciapps.colorado.edu, this is not needed, but this may be required in a production environment.
+**Note**: `key-password` only needs to be set if the JKS keystore has a password on the private key inside the key store. For our development cert on sciapps.colorado.edu, this is not needed, but this may be required in a production environment.
 ```
 server:
   # Comment out everything between the dashes if auth feature is disabled
@@ -193,161 +193,170 @@ server:
 ---
 #### SAML Identity Provider Configuration
 
-If the auth feature is **enabled**, then you will need to provide an identity provider configuration based on the identity provider used for SAML authentication.
+If the auth feature is **enabled**, then you will need to supply a configuration based on the identity provider used for SAML authentication. The `identityprovider` prefix is needed as a parent of the following properties in order for the configuration to be picked up.
 
-The following sections are examples of how an identity provider has been configured for localhost and sciapps development.
+- `name` (String) this is a convenience string for logging/debugging purposes
 
-The SP metadata we provide to the identity provider to be imported in their sandbox/development environments determines some of these values and requires some knowledge. For example, the `issuerSP` (otherwise known as the `entityID` in your metadata).
+The SP metadata we provide to the identity providers to be imported in their sandbox/development environments determines the following properties.
 
-The assertion consumer service URLs are also determined by you in the metadata you provide the IDPs, so these need to match exactly.
+- `issuerSP` (String) otherwise known as `entityID` in your SP metadata
+- `assertionConsumerServiceURL` (String)
+- `assertionConsumerServiceLogoutURL` (String)
 
-These values can be determined from IDP metadata provided by the identity provider:
+The custom filter integrates directly into a Spring Boot app (as a temporary stop-gap solution) and compares the full path of the request coming in to the "assertion consumer service" URLs to make a determination about attempting authentication in Spring or delegating a secure endpoint to our SAML filter utility. The assertion consumer service URLs are also determined by you in the metadata you provide the IDPs, so these need to match exactly.
+
+Some other properties can be determined from IDP metadata provided by the identity provider. Please reference the IDP metadata for the bindings associated with these endpoints and pay close attention to the differences. For ICAM and login.gov the bindings in the examples below will be your best bet, as other bindings types have not be fully tested.
 
 - `loginEndpoint` (String)
-- `loginBinding` (String)
+- `loginBinding` (String) ensure this binding matches the endpoint binding type
 - `logoutEndpoint` (String)
-- `logoutBinding` (String)
+- `logoutBinding` (String) ensure this binding matches the endpoint binding type
 - `issuerIDP` (String)
 
-login.gov IDP Metadata:
+#### login.gov IDP Metadata:
 - [sandbox environment](https://idp.int.identitysandbox.gov/api/saml/metadata)
 - production environment ?
 
-ICAM IDP Metadata:
+#### ICAM IDP Metadata:
 - [inquire with the ICAM team for their IDP metadata](#icam)
 
-Some values (indicated below) should **not** need to change between environments, but they might be different for different identity providers. Note the differences in the examples below between ICAM and login.gov.
+Some values (indicated below) should **not** need to change between environments (dev/test/prod), but they might be different for different identity providers. Note the differences in the examples between ICAM and login.gov.
 
 - `authnContextRefs` (List<String>)
 - `authnContextComparisonType` (String)
 - `nameIDPolicyFormat` (String)
-- `forceAuthn` (Boolean)
-- `isPassive` (Boolean)
+- `forceAuthn` (Boolean) `null` for ICAM => do not set in YML!
+- `isPassive` (Boolean) `null` for ICAM => do not set in YML!
 - `signatureAlgorithm` (String)
 - `signatureCanonicalizationAlgorithm` (String)
 - `digestAlgorithm` (String)
 
-The following values are also specific to identity provider, but they are related to how the response from the identity provider (when successful) is parsed. Because the structure of the responses from different identity providers can be different, these values indicate how to extract the UUID and email assertions differently.
+The following values are also specific to identity provider, but they are related to how the response from the identity provider (when successful) is parsed. Because the structure of the responses from different identity providers can be different, these values indicate how to extract the UUID and email assertions.
 
 - `emailAssertionName` (String)
-- `emailAssertionNameFormat` (String)
+- `emailAssertionNameFormat` (String) `null` for ICAM => do not set in YML!
 - `uuidAssertionName` (String)
-- `uuidAssertionNameFormat` (String)
+- `uuidAssertionNameFormat` (String) `null` for ICAM => do not set in YML!
 
-**NOTE**: Spring's `@Configuration` class will interpret `prop: null` in a YML file as an an empty string `""`. If you actually need a null value, simply comment out the line or remove the line from the YML. The configuration will then interpret that parameter as `null`. This is sometimes necessary to make a proper request for an identity provider so that extraneous values in an `<AuthnRequest>` are left out rather than set to empty strings or `false` in the case of a `Boolean`.
+**Warning**: Spring's `@Configuration` class will interpret `prop: null` in a YML file as an an empty string `""`. If you actually need a null value, simply comment out the line or remove the line from the YML. The configuration will then interpret that parameter as `null`. This is sometimes necessary to make a proper request for an identity provider so that extraneous values in an `<AuthnRequest>` are left out rather than set to empty strings or `false` in the case of a `Boolean`.
 
+The following sections are examples of how an identity provider has been configured for localhost and sciapps development.
+
+#### ICAM (sciapps) - example config
 ```
-# - comment out between dashes if auth feature is disabled
-# -----------------------------------------------------------------
-# ICAM (sciapps)
-# -----------------------------------------------------------------
-#identityProvider:
-#  name: "ICAM (sciapps)"
-#  loginEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/SSOPOST/metaAlias/noaa-online/noaa-online-idp"
-#  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  logoutEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/IDPSloRedirect/metaAlias/noaa-online/noaa-online-idp"
-#  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  issuerSP: "https://sciapps.colorado.edu/onestop/api/"
-#  issuerIDP: "noaa-online-idp"
-#  authnContextRefs:
-#    - "urn:oasis:names:tc:SAML:2.0:ac:classes:unspecified"
-#  authnContextComparisonType: "minimum"
-#  assertionConsumerServiceURL: "https://sciapps.colorado.edu/onestop/api/loginConsume"
-#  assertionConsumerServiceLogoutURL: "https://sciapps.colorado.edu/onestop/api/logoutConsume"
-#  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-##  forceAuthn: null
-##  isPassive: null
-#  signatureAlgorithm: "http://www.w3.org/2000/09/xmldsig#rsa-sha1"
-#  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
-#  digestAlgorithm: "http://www.w3.org/2000/09/xmldsig#sha1"
-#  emailAssertionName: "mail"
-##  emailAssertionNameFormat: null
-#  uuidAssertionName: "uid"
-##  uuidAssertionNameFormat: null
-# -----------------------------------------------------------------
-# ICAM (localhost)
-# -----------------------------------------------------------------
-#identityprovider:
-#  name: "ICAM (localhost)"
-#  loginEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/SSOPOST/metaAlias/noaa-online/noaa-online-idp"
-#  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  logoutEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/IDPSloRedirect/metaAlias/noaa-online/noaa-online-idp"
-#  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  issuerSP: "https://localhost:8098/onestop/api/"
-#  issuerIDP: "noaa-online-idp"
-#  authnContextRefs:
-#    - "urn:oasis:names:tc:SAML:2.0:ac:classes:unspecified"
-#  authnContextComparisonType: "minimum"
-#  assertionConsumerServiceURL: "https://localhost:8098/onestop/api/loginConsume"
-#  assertionConsumerServiceLogoutURL: "https://localhost:8098/onestop/api/logoutConsume"
-#  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-#  forceAuthn: null
-#  isPassive: null
-#  signatureAlgorithm: "http://www.w3.org/2000/09/xmldsig#rsa-sha1"
-#  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
-#  digestAlgorithm: "http://www.w3.org/2000/09/xmldsig#sha1"
-#  emailAssertionName: "mail"
-##  emailAssertionNameFormat: null
-#  uuidAssertionName: "uid"
-##  uuidAssertionNameFormat: null
-# -----------------------------------------------------------------
-# login.gov (sciapps)
-# -----------------------------------------------------------------
-#identityProvider:
-#  name: "login.gov (sciapps)"
-#  loginEndpoint: "https://idp.int.identitysandbox.gov/api/saml/auth"
-#  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-#  logoutEndpoint: "https://idp.int.identitysandbox.gov/api/saml/logout"
-#  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  issuerSP: "urn:gov:gsa:SAML:2.0.profiles:sp:sso:NOAA:authentication_sciapps"
-#  issuerIDP: "https://idp.int.identitysandbox.gov/api/saml"
-#  authnContextRefs:
-#    - "http://idmanagement.gov/ns/assurance/loa/1"
-#    - "http://idmanagement.gov/ns/requested_attributes?ReqAttr=email"
-#  authnContextComparisonType: "minimum"
-#  assertionConsumerServiceURL: "https://sciapps.colorado.edu/onestop/api/loginConsume"
-#  assertionConsumerServiceLogoutURL: "https://sciapps.colorado.edu/onestop/api/logoutConsume"
-#  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-#  forceAuthn: false
-#  isPassive: true
-#  signatureAlgorithm: "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"
-#  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
-#  digestAlgorithm: "http://www.w3.org/2001/04/xmlenc#sha256"
-#  emailAssertionName: "email"
-#  emailAssertionNameFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-#  uuidAssertionName: "uuid"
-#  uuidAssertionNameFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-# -----------------------------------------------------------------
-# login.gov (localhost)
-# -----------------------------------------------------------------
-#identityProvider:
-#  name: "login.gov (localhost)"
-#  loginEndpoint: "https://idp.int.identitysandbox.gov/api/saml/auth"
-#  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-#  logoutEndpoint: "https://idp.int.identitysandbox.gov/api/saml/logout"
-#  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-#  issuerSP: "urn:gov:gsa:SAML:2.0.profiles:sp:sso:NOAA:authentication_localhost"
-#  issuerIDP: "https://idp.int.identitysandbox.gov/api/saml"
-#  authnContextRefs:
-#    - "http://idmanagement.gov/ns/assurance/loa/1"
-#    - "http://idmanagement.gov/ns/requested_attributes?ReqAttr=email"
-#  authnContextComparisonType: "minimum"
-#  assertionConsumerServiceURL: "https://localhost:8098/onestop/api/loginConsume"
-#  assertionConsumerServiceLogoutURL: "https://localhost:8098/onestop/api/logoutConsume"
-#  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-#  forceAuthn: false
-#  isPassive: true
-#  signatureAlgorithm: "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"
-#  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
-#  digestAlgorithm: "http://www.w3.org/2001/04/xmlenc#sha256"
-#  emailAssertionName: "email"
-#  emailAssertionNameFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-#  uuidAssertionName: "uuid"
-#  uuidAssertionNameFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-# -----------------------------------------------------------------
+identityprovider:
+  name: "ICAM (sciapps)"
+  loginEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/SSOPOST/metaAlias/noaa-online/noaa-online-idp"
+  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  logoutEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/IDPSloRedirect/metaAlias/noaa-online/noaa-online-idp"
+  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  issuerSP: "https://sciapps.colorado.edu/onestop/api/"
+  issuerIDP: "noaa-online-idp"
+  authnContextRefs:
+    - "urn:oasis:names:tc:SAML:2.0:ac:classes:unspecified"
+  authnContextComparisonType: "minimum"
+  assertionConsumerServiceURL: "https://sciapps.colorado.edu/onestop/api/loginConsume"
+  assertionConsumerServiceLogoutURL: "https://sciapps.colorado.edu/onestop/api/logoutConsume"
+  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
+  signatureAlgorithm: "http://www.w3.org/2000/09/xmldsig#rsa-sha1"
+  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
+  digestAlgorithm: "http://www.w3.org/2000/09/xmldsig#sha1"
+  emailAssertionName: "mail"
+  uuidAssertionName: "uid"
+```
+#### ICAM (localhost)
+```
+identityprovider:
+  name: "ICAM (localhost)"
+  loginEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/SSOPOST/metaAlias/noaa-online/noaa-online-idp"
+  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  logoutEndpoint: "https://sso-dev.lb.csp.noaa.gov:443/openam/IDPSloRedirect/metaAlias/noaa-online/noaa-online-idp"
+  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  issuerSP: "https://localhost:8098/onestop/api/"
+  issuerIDP: "noaa-online-idp"
+  authnContextRefs:
+    - "urn:oasis:names:tc:SAML:2.0:ac:classes:unspecified"
+  authnContextComparisonType: "minimum"
+  assertionConsumerServiceURL: "https://localhost:8098/onestop/api/loginConsume"
+  assertionConsumerServiceLogoutURL: "https://localhost:8098/onestop/api/logoutConsume"
+  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
+  signatureAlgorithm: "http://www.w3.org/2000/09/xmldsig#rsa-sha1"
+  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
+  digestAlgorithm: "http://www.w3.org/2000/09/xmldsig#sha1"
+  emailAssertionName: "mail"
+  uuidAssertionName: "uid"
+```
+#### login.gov (sciapps)
+```
+identityprovider:
+  name: "login.gov (sciapps)"
+  loginEndpoint: "https://idp.int.identitysandbox.gov/api/saml/auth"
+  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+  logoutEndpoint: "https://idp.int.identitysandbox.gov/api/saml/logout"
+  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  issuerSP: "urn:gov:gsa:SAML:2.0.profiles:sp:sso:NOAA:authentication_sciapps"
+  issuerIDP: "https://idp.int.identitysandbox.gov/api/saml"
+  authnContextRefs:
+    - "http://idmanagement.gov/ns/assurance/loa/1"
+    - "http://idmanagement.gov/ns/requested_attributes?ReqAttr=email"
+  authnContextComparisonType: "minimum"
+  assertionConsumerServiceURL: "https://sciapps.colorado.edu/onestop/api/loginConsume"
+  assertionConsumerServiceLogoutURL: "https://sciapps.colorado.edu/onestop/api/logoutConsume"
+  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
+  forceAuthn: false
+  isPassive: true
+  signatureAlgorithm: "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"
+  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
+  digestAlgorithm: "http://www.w3.org/2001/04/xmlenc#sha256"
+  emailAssertionName: "email"
+  emailAssertionNameFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+  uuidAssertionName: "uuid"
+  uuidAssertionNameFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
+```
+#### login.gov (localhost)
+```
+identityprovider:
+  name: "login.gov (localhost)"
+  loginEndpoint: "https://idp.int.identitysandbox.gov/api/saml/auth"
+  loginBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+  logoutEndpoint: "https://idp.int.identitysandbox.gov/api/saml/logout"
+  logoutBinding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+  issuerSP: "urn:gov:gsa:SAML:2.0.profiles:sp:sso:NOAA:authentication_localhost"
+  issuerIDP: "https://idp.int.identitysandbox.gov/api/saml"
+  authnContextRefs:
+    - "http://idmanagement.gov/ns/assurance/loa/1"
+    - "http://idmanagement.gov/ns/requested_attributes?ReqAttr=email"
+  authnContextComparisonType: "minimum"
+  assertionConsumerServiceURL: "https://localhost:8098/onestop/api/loginConsume"
+  assertionConsumerServiceLogoutURL: "https://localhost:8098/onestop/api/logoutConsume"
+  nameIDPolicyFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
+  forceAuthn: false
+  isPassive: true
+  signatureAlgorithm: "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"
+  signatureCanonicalizationAlgorithm: "http://www.w3.org/2001/10/xml-exc-c14n#"
+  digestAlgorithm: "http://www.w3.org/2001/04/xmlenc#sha256"
+  emailAssertionName: "email"
+  emailAssertionNameFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+  uuidAssertionName: "uuid"
+  uuidAssertionNameFormat: "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
 ```
 
 ### Authorization and data source setup <a id="authz-datasource"></a>
+
+This section details how to setup a datasource and schema for authorizing users logging in via any Authentication source. We are using an H2 in-memory database here, but any relational database can be used. This represents the minimal schema that uses a user’s email address for authorization.
+
+#### Dependencies
+
+- compile 'org.liquibase:liquibase-core'
+- compile 'com.h2database:h2:1.4.197'
+- compile "org.springframework.boot:spring-boot-starter-data-jpa"
+
+#### Liquibase files
+
+Within your root project’s path ‘src/main/resources’ folder, create a directory called changelog. Then within changelog, create another directory called changes. Inside the changelog directory, create the following liquibase files.
+
+Note: A sub-category such as columns under createTable is indented two spaces. If a sub-category is defined with a hyphen ( - ), then that category’s children are indented four spaces.
+
 
 ### OpenSAML 3 and other dependencies <a id="opensaml3-dependencies"></a>
 
