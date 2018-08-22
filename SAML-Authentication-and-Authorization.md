@@ -15,6 +15,7 @@
   * [How to verify keystore information](#verify-keystore)
 - [Spring Security integration](#spring-security)
   * [application.yml](#application-yml)
+    + [Identity Provider Example Configs](#idp-example-configs)
   * [Authorization and data source setup](#authz-datasource)
   * [OpenSAML 3 and other dependencies](#opensaml3-dependencies)
   * [Spring Security configuration class](#spring-security-config)
@@ -22,8 +23,8 @@
   * [SAML filter utility](#saml-filter-util)
   * [Populating IdentityProvider from YML](#idp-from-yml)
 
-
-## Java Cryptographic Extension (JCE) <a id="jce"></a>
+<a id="jce"></a>
+## Java Cryptographic Extension (JCE)
 It is possible you may run into an error like this one when using cryptographic libraries and features in Java (as you would be here):
 
 ``Exception in thread "main" java.security.InvalidKeyException: Illegal key size``
@@ -35,16 +36,23 @@ If, for whatever reason, you are not up to this version and still have this erro
 
 [↑ return to table of contents](#toc)
 
-## Identity providers and their documentation <a id="idp-doc"></a>
+<a id="idp-doc"></a>
+## Identity providers and their documentation
 
-### ICAM <a id="icam"></a>
+<a id="icam"></a>
+### ICAM
 
 - [NOAA SSO Service Integration Primer](https://docs.google.com/document/d/1ZaSxIMiHiLvBSJ-YswuORJy_DFMH79ScX0tLePVFBzI/edit?usp=sharing)
 - [ICAM System Change Request](https://www.csp.noaa.gov/noaa/security-program/HSPD-12/howtoguides/ICAM-Services-CCR.pdf)
 - Points of Contact
   * NOAA ICAM Team <a href="mailto:icam.id.team@noaa.gov?Subject=ICAM%20Integration%20Questions" target="_top">icam.id.team@noaa.gov</a>
 
-### login.gov <a id="logingov"></a>
+- SP Metadata examples (see how these compare to the `IdentityProvider` [example configs below](#idp-example-configs))
+  * [sciapps](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_sciapps.xml)
+  * [localhost](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_local.xml)
+
+<a id="logingov"></a>
+### login.gov
 
 - [https://www.login.gov/developers/](https://www.login.gov/developers/)
 - Points of Contact
@@ -53,9 +61,11 @@ If, for whatever reason, you are not up to this version and still have this erro
 
 [↑ return to table of contents](#toc)
 
-## Certificates for trusting ICAM login <a id="certificates-icam"></a>
+<a id="certificates-icam"></a>
+## Certificates for trusting ICAM login
 
-### Mac instructions <a id="mac-instructions"></a>
+<a id="mac-instructions"></a>
+### Mac instructions
 
 Even if you aren’t using CAC authentication with ICAM, you will need the “DoD Root CA 3” certificate from this site:
 
@@ -73,22 +83,26 @@ After you’ve trusted this certificate, you should be able to navigate to this 
 
 Here, you can download additional certificate authorities.
 
-### ICAM development servers <a id="icam-dev-servers"></a>
+<a id="icam-dev-servers"></a>
+### ICAM development servers
 
 - DOD ID SW CA-37
 - DOD ID SW CA-38
 
-### ICAM production servers <a id="icam-prod-servers"></a>
+<a id="icam-prod-servers"></a>
+### ICAM production servers
 
 ICAM Production SSO server certificates are issued by Digicert which should be trusted on most machines and not require additional certificates.
 
-### Existing development keystores <a id="existing-keystores"></a>
+<a id="existing-keystores"></a>
+### Existing development keystores
 
 You can find pre-generated, password-protected JKS Keystores here:
 
 - [sciapps.colorado.edu.jks](https://github.com/cedardevs/help/blob/master/keystores/sciapps.colorado.edu.jks)
 
-### Generating Java keystore for future deployments <a id="generating-keystore"></a>
+<a id="generating-keystore"></a>
+### Generating Java keystore for future deployments
 
 This is the first step in creating the keystore. You will need:
 
@@ -120,7 +134,8 @@ Entry for alias 1 successfully imported.
 Import command completed:  1 entries successfully imported, 0 entries failed or cancelled
 ```
 
-### Change alias of keystore key, if needed (defaults to "1") <a id="change-keystore-alias"></a>
+<a id="change-keystore-alias"></a>
+### Change alias of keystore key, if needed (defaults to "1")
 
 Some of the logic used in the OpenSAML libraries to sign requests use this alias to pull the private key out of the keystore (there could be multiple keys in this store). You should know that if you generated this keystore manually, it will autogenerate an alias of “1”.
 
@@ -132,7 +147,8 @@ Enter keystore password:
 Enter key password for <1>
 ```
 
-### Change password of private key, if needed <a id="change-private-key-password"></a>
+<a id="change-private-key-password"></a>
+### Change password of private key, if needed
 
 _You can probably ignore this step!_
 
@@ -142,7 +158,8 @@ For the sake of development we are simply using a password for the keystore and 
 
 `keytool -keypasswd -alias sciapps.colorado.edu -keystore keystore.jks`
 
-### How to verify keystore information <a id="verify-keystore"></a>
+<a id="verify-keystore"></a>
+### How to verify keystore information
 
 ```
 keytool -list -v -keystore keystore.jks
@@ -151,9 +168,11 @@ Enter keystore password: <this is the password you used to create the jks keysto
 
 [↑ return to table of contents](#toc)
 
-## Spring Security integration <a id="spring-security"></a>
+<a id="spring-security"></a>
+## Spring Security integration
 
-### application.yml <a id="application-yml"></a>
+<a id="application-yml"></a>
+### application.yml
 ---
 #### high-level feature toggles
 
@@ -248,6 +267,7 @@ The following values are also specific to identity provider, but they are relate
 
 The following sections are examples of how an identity provider has been configured for localhost and sciapps development.
 
+<a id="idp-example-configs"></a>
 #### ICAM (sciapps) - example config
 ```
 identityprovider:
@@ -349,7 +369,8 @@ identityprovider:
 
 [↑ return to table of contents](#toc)
 
-### Authorization and data source setup <a id="authz-datasource"></a>
+<a id="authz-datasource"></a>
+### Authorization and data source setup
 
 This section details how to setup a datasource and schema for authorizing users logging in via any Authentication source. We are using an H2 in-memory database here, but any relational database can be used. This represents the minimal schema that uses a user’s email address for authorization.
 
@@ -805,7 +826,8 @@ user.roles: elliott.richerson@noaa.gov:ADMIN;bao.nguyen@noaa.gov:ADMIN
 
 [↑ return to table of contents](#toc)
 
-### OpenSAML 3 and other dependencies <a id="opensaml3-dependencies"></a>
+<a id="opensaml3-dependencies"></a>
+### OpenSAML 3 and other dependencies
 
 ```
 repositories {
@@ -839,7 +861,8 @@ compile "org.springframework.boot:spring-boot-starter-security"
 
 [↑ return to table of contents](#toc)
 
-### Spring Security configuration class <a id="spring-security-config"></a>
+<a id="spring-security-config"></a>
+### Spring Security configuration class
 
 It is important to note that the Spring Security configuration and Spring filter bean you use to wrap the `SAMLFilter` functionality can vary greatly depending on different application needs, but the following code snippets are to give guidance in terms of leveraging built-in Spring security features while breaking into custom logic as needed by a custom filter.
 
@@ -929,7 +952,8 @@ class SpringSecurityDisabled extends WebSecurityConfigurerAdapter {
 
 [↑ return to table of contents](#toc)
 
-### Spring Security custom filter <a id="spring-security-custom-filter"></a>
+<a id="spring-security-custom-filter"></a>
+### Spring Security custom filter
 
 The OpenSAML library utility we are using from Shibboleth helps us to consistently construct and sign `<AuthnRequest>`s, by passing along key store information our Spring application already knows about. The heavy load of this logic is left to the Java Filter `SAMLFilter` we wrote, but you still need to create a Spring-specific wrapper around this filter. Spring Security is looking for a class which extends GenericFilterBean. In this case, we leverage AbstractAuthenticationProcessingFilter.
 
@@ -1122,7 +1146,8 @@ class CustomSecurityFilter extends AbstractAuthenticationProcessingFilter {
 
 [↑ return to table of contents](#toc)
 
-### SAML filter utility <a id="saml-filter-util"></a>
+<a id="saml-filter-util"></a>
+### SAML filter utility
 
 The `SAMLFilter` is the core component of the SAML utility classes used for authenticating against login.gov and ICAM.
 
@@ -1138,7 +1163,8 @@ In an actual deployment, the YML configuration is used to construct an `Identity
 
 [↑ return to table of contents](#toc)
 
-### Populating IdentityProvider from YML <a id="idp-from-yml"></a>
+<a id="idp-from-yml"></a>
+### Populating IdentityProvider from YML
 
 ```
 package org.cedar.onestop.api.metadata.springsecurity
