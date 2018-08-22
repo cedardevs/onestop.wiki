@@ -268,7 +268,9 @@ The following values are also specific to identity provider, but they are relate
 The following sections are examples of how an identity provider has been configured for localhost and sciapps development.
 
 <a id="idp-example-configs"></a>
-#### ICAM (sciapps) - example config
+### Identity Provider Example Configs
+
+#### ICAM (sciapps)
 ```
 identityprovider:
   name: "ICAM (sciapps)"
