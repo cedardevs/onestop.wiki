@@ -1,6 +1,4 @@
 <a id="toc"></a>
-# SAML Authentication and Authorization
-
 ## Table of Contents 
 - [Java Cryptographic Extension (JCE)](#jce)
 - [Identity providers and their documentation](#idp-doc)
