@@ -48,8 +48,8 @@ If, for whatever reason, you are not up to this version and still have this erro
   * NOAA ICAM Team <a href="mailto:icam.id.team@noaa.gov?Subject=ICAM%20Integration%20Questions" target="_top">icam.id.team@noaa.gov</a>
 
 - SP Metadata examples (compare to `IdentityProvider` [example configs](#idp-example-configs))
-  * [sciapps](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_sciapps.xml)
-  * [localhost](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_local.xml)
+  * [sciapps metadata](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_sciapps.xml)
+  * [localhost metadata](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_local.xml)
 
 <a id="logingov"></a>
 ### login.gov
