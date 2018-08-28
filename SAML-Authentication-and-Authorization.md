@@ -124,6 +124,8 @@ This is the first step in creating the keystore. You will need:
 - public certificate (.cer)
 - private key (.key)
 
+We have traditionally deployed the public cert on sciapps to `/etc/ssl/certs`. It is stored as an ansible vault encrypted file in our `cu-server-admin` project. Originally the certificate and key was obtained from CU IT when they setup our servers for us.
+
 For example, if you were generating the keystore from the public cert / private key used on sciapps.colorado.edu:
 
 `openssl pkcs12 -export -in sciapps.colorado.edu.cer -inkey sciapps.colorado.edu.key -out keystore.p12`
