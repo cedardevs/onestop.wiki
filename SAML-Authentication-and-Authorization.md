@@ -52,7 +52,7 @@ If, for whatever reason, you are not up to this version and still have this erro
   * [localhost metadata](https://raw.githubusercontent.com/cedardevs/onestop/master/api-metadata/src/main/groovy/org.cedar.onestop.api.metadata/security/SP_Metadata_ICAM_local.xml)
 
 To generate the metadata manually for ICAM as listed above, the following online utility was used:
-- [OneLogin SP Metadata Online Tool](https://developers.onelogin.com/saml/online-tools/sign/metadata)
+- [OneLogin SP Metadata Online Tool](https://developers.onelogin.com/saml/online-tools/build-metadata/sp)
 
 <a id="logingov"></a>
 ### login.gov
