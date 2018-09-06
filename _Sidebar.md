@@ -25,4 +25,3 @@
 * [Internal Development Practices](Internal-Development-Practices)
 * [Docker](Docker)
 * [Release Prep Checklist](Release-Checklist)
-* [SAML Authentication and Authorization](SAML-Authentication-and-Authorization)
