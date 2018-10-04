@@ -23,5 +23,6 @@
 
 * [Contribution Guidelines](Contribution-Guidelines)
 * [Internal Development Practices](Internal-Development-Practices)
+* [Hotfix Strategy](Hotfix-Strategy)
 * [Docker](Docker)
 * [Release Prep Checklist](Release-Checklist)
