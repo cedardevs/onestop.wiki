@@ -54,4 +54,4 @@ We recommend using a [Spring Cloud Config Server](https://cloud.spring.io/spring
 
 `SPRING_CONFIG_ADDITIONALLOCATION=file:/my/config/path/config.yml ./onestop-search-api.war`
 
-See the [Search API's default config values](https://github.com/cedardevs/onestop/blob/master/api-search/defaults.yml) and the [Metadata API's default config values](https://github.com/cedardevs/onestop/blob/master/api-metadata/defaults.yml) for a full picture of the values that can be set. 
+See the [Search API's default config values](https://github.com/cedardevs/onestop/blob/master/api-search/src/main/resources/application.yml) and the [Metadata API's default config values](https://github.com/cedardevs/onestop/blob/master/api-metadata/src/main/resources/application.yml) for a full picture of the values that can be set. 
