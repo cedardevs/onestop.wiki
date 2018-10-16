@@ -15,3 +15,4 @@ These are the current features in OneStop, their location, and default values.
 ### onestop/api-search/src/main/resources/application.yml
 
 * [Trending Searches](Trending-Searches-feature-toggle) (default: false)
+* [Download Cart](Download-Cart-feature-toggle) (default: not enabled)
