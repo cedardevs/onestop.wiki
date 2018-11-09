@@ -5,6 +5,9 @@ This feature is disabled by default. It creates a sitemap index, and keeps a ful
 To turn it on, change the application.yml of *both* the Metadata API and Search API to include:
 `features.sitemap: true`
 
+The sitemap is accessible via the following API request:
+* onestop/api/sitemap.xml
+
 ## Additional Configuration
 
 The size of the documents in the index should be optimized to have a large number of collections in each submap, without exceeding either Elasticsearch or SEO size limitations.
