@@ -8,3 +8,8 @@ CSW Examples:
 
 OpenSearch Examples:
 * [Ocean search](https://sciapps.colorado.edu/onestop/api/opensearch?q=ocean)
+
+Earth Science communities are increasingly enabling better data discovery support in commercial search engines. To this end, OneStop will support JSON-LD in it's collection detail pages and provide a sitemap that search engines can use to discover the data.
+
+The sitemap is accessible via the following API request:
+* onestop/api/sitemap.xml
