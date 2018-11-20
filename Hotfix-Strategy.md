@@ -5,7 +5,7 @@ These instructions assume the hotfix is a single commit, with changes that shoul
 1. Make the change needed on branch A, and commit it.
 1. Use `git log` (on branch A) to look up the hash for the commit. In later instructions, this will be referred to as HASH.
 1. Use `git format-patch -1 HASH` (on branch A) to generate a patch file. It will be named something like `0001-commit-message.patch`
-1. Switch to branch B.
+1. Switch to branch B (target branch to be hotfixed).
 1. Use `git apply 0001-commit-message.patch` to apply the changes.
 1. Add and commit the changes to branch B as well.
 1. Delete the patch file.
