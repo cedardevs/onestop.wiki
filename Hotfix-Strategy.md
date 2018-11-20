@@ -3,8 +3,8 @@
 These instructions assume the hotfix is a single commit, with changes that should be applied to both the current release branch and master. The git commands can be altered to handle multiple commits, but this is left as an exercise to the reader. If the change should not be applied, or differs between the two branches, just manually create two separate changes for each branch instead.
 
 1. Make the change needed on branch A, and commit it.
-1. Use `git log` to look up the hash for the commit. In later instructions, this will be referred to as HASH.
-1. Use `git format-patch -1 HASH` to generate a patch file. It will be named something like `0001-commit-message.patch`
+1. Use `git log` (on branch A) to look up the hash for the commit. In later instructions, this will be referred to as HASH.
+1. Use `git format-patch -1 HASH` (on branch A) to generate a patch file. It will be named something like `0001-commit-message.patch`
 1. Switch to branch B.
 1. Use `git apply 0001-commit-message.patch` to apply the changes.
 1. Add and commit the changes to branch B as well.
