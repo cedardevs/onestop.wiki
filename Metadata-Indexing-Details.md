@@ -157,18 +157,20 @@ The top level path of this object is:
 
 Sub-fields in the table below are relative to the above path, except for `description` (full path given in this case). For fields listed twice, either path is accepted but the first path takes precedence.
 
+In the event that the values found for either `beginDate` or `endDate` represent a year further back than -100,000,000, **only** the respective `year` field will be populated and the `date` field will be null.
+
 | Sub-Field            | XPath |
 |----------------------|-------|
 | beginDate            | ./gml:TimePeriod/gml:beginPosition[1] |
 | beginDate            | ./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition[1] |
 | beginIndeterminate   | ./gml:TimePeriod/gml:beginPosition/@indeterminatePosition[1] |
 | beginIndeterminate   | ./gml:TimePeriod/gml:begin/gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
-| beginYear            | _This field is either parsed from `beginDate` or the text found in the path if it is a year further back than -292,275,055 (`beginDate` will be null in this case)._
+| beginYear            | _This field is either parsed from `beginDate` or the text found in the path if it is a year value._
 | endDate              | ./gml:TimePeriod/gml:endPosition[1] |
 | endDate              | ./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition[1] |
 | endIndeterminate     | ./gml:TimePeriod/gml:endPosition/@indeterminatePosition[1] |
 | endIndeterminate     | ./gml:TimePeriod/gml:end/gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
-| endYear              | _This field is either parsed from `endDate` or the text found in the path if it is a year further back than -292,275,055 (`endDate` will be null in this case)._
+| endYear              | _This field is either parsed from `endDate` or the text found in the path if it is a year value._
 | instant              | ./gml:TimeInstant/gml:timePosition[1] |
 | instantIndeterminate | ./gml:TimeInstant/gml:timePosition/@indeterminatePosition[1] |
 | description          | /gmi:MI_Metadata/gmd:identificationInfo/gmd:MD_DataIdentification/gmd:extent/gmd:EX_Extent/gmd:description/gco:CharacterString[1]
