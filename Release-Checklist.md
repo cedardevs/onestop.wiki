@@ -1,6 +1,10 @@
 This is a template checklist, which can be copied into an issue (or multiple issues) to help track release preparation activities.
 
 ```
+## Documentation checks
+
+- [ ] documentation still in sync with project
+
 ## Manual UI checks
 
 ### Set up the test environment
