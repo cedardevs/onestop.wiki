@@ -1,0 +1,1 @@
+Have moved here: [Search API Docs](https://github.com/cedardevs/onestop/blob/master/docs/public-user/api/requests.md)
